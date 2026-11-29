@@ -11,6 +11,7 @@ LaTeX 源码编译成 PDF，并从同一份课文抽取题库，生成可离线�
 | `syllabus/` | 总目录与螺旋式语法大纲 |
 | `ncd1/`, `ncd2/`, `ncd3/`, `ncd4/`, `ncd5/` | `NCDx_Book.tex` 主入口 + `lessons/L01.tex …`（NCD 1/2 各 24 课，NCD 3/4 各 20 课，NCD 5 共 16 课，总计 104 课，由主入口 `\input`） |
 | `modul2_tests/`, `modul3_tests/`, `modul4_tests/` | DU3 Modul 2 / Modul 3 / Modul 4 模考四套卷（`tests/Test01–04.tex`） |
+| `modul2_review/` | **私有子模块**（`new-concept-danish-private`）：DU3 Modul 2 系统复习手册。口语章节含作者个人信息，所以不进 `publish.ps1`、CI、`dist/` 和 README。CI 不拉取子模块；没有该仓库权限时，这个目录是空的，属正常情况 |
 | `dist/` | **已提交**的成品：9 本 PDF + `practice/index.html`（交互练习单文件） |
 | `interactive/` | 交互练习：`extract.py`（tex → YAML 题库）、`data/<book>/LNN.yaml`、`template.html`、`build.py`（YAML → `dist/practice/index.html`） |
 | `audio/` | 课文与生词音频：`script.py`（tex → 朗读稿 `scripts/<book>/LNN.yaml`）、`cast.yaml`（角色 → 声音）、`tts.py`（Vertex AI Gemini TTS → `dist/practice/audio/*.m4a` + `manifest.json`）、`voices.py`（声音试听）、`common.py` |

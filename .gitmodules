@@ -1,3 +1,3 @@
-[submodule "modul2_review"]
-	path = modul2_review
+[submodule "review"]
+	path = review
 	url = https://github.com/JaehaerysRL/new-concept-danish-private.git

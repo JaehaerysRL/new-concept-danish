@@ -1,5 +1,6 @@
 \documentclass[11pt, a4paper]{ctexart}
 \usepackage{../common/ncd-style}
+\usepackage{needspace}
 
 % =====================================================================
 % Local Part & Skill-Drill Macros (kept local so common/ncd-style.sty stays untouched)
@@ -59,22 +60,85 @@
   \vspace{0.3em}
 }
 
-\newcommand{\ncddrillset}[3]{%
-  \vspace{0.6em}
+\newcommand{\ncddrillguide}[2]{%
+  \phantomsection
+  \addcontentsline{toc}{subsection}{#1 做法技巧与避坑全攻略}%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=NCDBgGold,
+    colframe=NCDGold,
+    boxrule=0.8pt,
+    arc=2.5pt,
+    left=9pt, right=9pt, top=5pt, bottom=5pt,
+    before skip=0.45em,
+    after skip=0.35em,
+    borderline west={4pt}{0pt}{NCDRed}
+  ]
+    \badge{NCDRed}{做法精讲}\ \ \textbf{\color{NCDNavy}#2}
+  \end{tcolorbox}
+}
+
+\newcommand{\ncddrillstart}{%
+  \clearpage
+}
+
+\newcommand{\@ncddrillsetbox}[3]{%
   \phantomsection
   \addcontentsline{toc}{subsection}{#1：#2（#3）}%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=NCDBgBlue,
+    colframe=NCDNavy,
+    colbacktitle=NCDNavy,
+    coltitle=white,
+    boxrule=0.9pt,
+    arc=2.5pt,
+    left=9pt, right=9pt, top=3pt, bottom=3pt,
+    toptitle=3.5pt, bottomtitle=3.5pt,
+    before skip=1.15em,
+    after skip=0.35em,
+    borderline north={2.5pt}{0pt}{NCDRed},
+    title={\badge{NCDRed}{#1}\ \ \textbf{#2}}
+  ]
+    {\small\bfseries\color{NCDNavy}本套主题：}{\small\color{NCDGray}#3}
+  \end{tcolorbox}
+}
+
+\newcommand{\ncddrillset}[3]{%
+  \needspace{12.2cm}%
+  \@ncddrillsetbox{#1}{#2}{#3}%
+}
+
+\newcommand{\ncddrillsetskriv}[3]{%
+  \needspace{10.8cm}%
+  \@ncddrillsetbox{#1}{#2}{#3}%
+}
+
+\newcommand{\ncddrillsetpage}[3]{%
+  \clearpage
+  \@ncddrillsetbox{#1}{#2}{#3}%
+}
+
+\newcommand{\ncddrillsetmid}[3]{%
+  \needspace{9.0cm}%
+  \@ncddrillsetbox{#1}{#2}{#3}%
+}
+
+\newcommand{\ncdansset}[3]{%
+  \needspace{4.5cm}%
   \begin{tcolorbox}[
     enhanced,
     colback=NCDBgTeal,
     colframe=NCDTeal,
     boxrule=0.6pt,
     arc=2pt,
-    left=8pt, right=8pt, top=4.5pt, bottom=4.5pt,
+    left=8pt, right=8pt, top=4pt, bottom=4pt,
+    before skip=1.1em,
+    after skip=0.3em,
     borderline west={3.5pt}{0pt}{NCDNavy}
   ]
-    \textbf{\color{NCDNavy}#1} \quad \textbf{\color{NCDTeal}#2} \quad {\small\color{NCDGray}（#3）}
+    \badge{NCDNavy}{#1}\ \ \textbf{\color{NCDNavy}#2}\ \ {\small\color{NCDGray}（#3）}
   \end{tcolorbox}
-  \vspace{0.2em}
 }
 
 \newcommand{\ncddrillanswers}[2]{%
@@ -125,7 +189,7 @@
     left=14pt, right=14pt, top=12pt, bottom=12pt
   ]
     \textbf{\color{NCDNavy}本册使用定位：}紧扣丹麦官方 \textbf{DU3 Modul 2 (2024/2025 最新题型)}，采取\textbf{「先分题型集中刷题 $\rightarrow$ 再整卷全真限时模考」}两阶段闭环结构，与官方样卷 A--E 零重复互补。\\[5pt]
-    \textbf{\color{NCDRed}Del I · 分题型高频专项训练（40 套）}：置于全真模考卷之前，逐一攻克阅读四题型（\textbf{Opgave 1 / 2 / 3 / 4 各 8 套}，共 32 套）与书面邮件表达（\textbf{Skrivning 8 套}：6 套好友回信 + 2 套半正式进阶），每章文末均附速查评分卡、同义转述/矛盾/语法解析及 A2/A2+ 双档范文。\\[5pt]
+    \textbf{\color{NCDRed}Del I · 分题型做法精讲与高频专项训练（40 套）}：置于全真模考卷之前，每个题型\textbf{先用「做法技巧与避坑全攻略」拆解官方考纲、四步解题法与同义/语法/句型对照表，再衔接 8 套零重复模拟训练}（阅读 \textbf{Opgave 1 / 2 / 3 / 4 各 8 套} + 写作 \textbf{Skrivning 8 套}），每章文末均附速查评分卡、逐题解析及 A2/A2+ 双档范文。\\[5pt]
     \textbf{\color{NCDTeal}Del II · 全真模考四套卷（Modultest 1--4）}：效仿剑桥雅思真题集体例，每套完整覆盖\textbf{阅读 40 分钟 24 分制（16 分及格）} $\rightarrow$ \textbf{书面邮件双任务（70+ 词）} $\rightarrow$ \textbf{口语 Mindmap 与 6 格信息差题卡} $\rightarrow$ \textbf{官方评分卡、逐题精析与口语逐字稿}。
   \end{tcolorbox}
 
@@ -212,7 +276,7 @@ Mindmap 纸上\textbf{只能写单词/短语（stikord），不能写整句}。O
 % =====================================================================
 % PART I: BY-TYPE SKILL DRILLS (32 READING + 8 WRITING SETS)
 % =====================================================================
-\ncdpartbanner{I}{Færdighedstræning efter opgavetype}{分题型高频专项训练（阅读 4$\times$8 = 32 套 + 写作 8 套）}{先按单题型密集突破同义定位、逻辑矛盾识别、完形语法搭配与邮件高分模板；每章文末集中提供速查评分卡、逐题解析与 A2/A2+ 双档范文，方便无剧透刷题。}
+\ncdpartbanner{I}{Færdighedstræning efter opgavetype}{分题型做法精讲与高频专项训练（阅读 4$\times$8 = 32 套 + 写作 8 套）}{每个题型先系统总结官方考核本质、四步解题流程、高频同义/语法/模板对照表与避坑口诀，再进入 8 套独立分区的模拟训练；每章文末集中提供速查评分卡、逐题解析与 A2/A2+ 双档范文，方便无剧透刷题。}
 \makeatletter\@afterpartbannertrue\makeatother
 
 \input{drills/Opgave1_Drills.tex}

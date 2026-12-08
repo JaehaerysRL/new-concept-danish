@@ -1,6 +1,5 @@
 \documentclass[11pt, a4paper]{ctexart}
 \usepackage{../common/ncd-style}
-\usepackage{needspace}
 
 % =====================================================================
 % Local Part & Skill-Drill Macros (kept local so common/ncd-style.sty stays untouched)
@@ -78,9 +77,7 @@
   \end{tcolorbox}
 }
 
-\newcommand{\ncddrillstart}{%
-  \clearpage
-}
+\newcommand{\ncddrillstart}{}
 
 \newcommand{\@ncddrillsetbox}[3]{%
   \phantomsection
@@ -94,9 +91,9 @@
     boxrule=0.9pt,
     arc=2.5pt,
     left=9pt, right=9pt, top=3pt, bottom=3pt,
-    toptitle=3.5pt, bottomtitle=3.5pt,
-    before skip=1.15em,
-    after skip=0.35em,
+    toptitle=3pt, bottomtitle=3pt,
+    before skip=0pt,
+    after skip=0.3em,
     borderline north={2.5pt}{0pt}{NCDRed},
     title={\badge{NCDRed}{#1}\ \ \textbf{#2}}
   ]
@@ -104,28 +101,20 @@
   \end{tcolorbox}
 }
 
-\newcommand{\ncddrillset}[3]{%
-  \needspace{12.2cm}%
-  \@ncddrillsetbox{#1}{#2}{#3}%
-}
-
-\newcommand{\ncddrillsetskriv}[3]{%
-  \needspace{10.8cm}%
-  \@ncddrillsetbox{#1}{#2}{#3}%
-}
-
 \newcommand{\ncddrillsetpage}[3]{%
   \clearpage
   \@ncddrillsetbox{#1}{#2}{#3}%
 }
 
-\newcommand{\ncddrillsetmid}[3]{%
-  \needspace{9.0cm}%
+\newcommand{\ncddrillsetsame}[3]{%
+  \par\vspace{0.55em}%
+  \noindent{\color{NCDGray!45}\rule{0.34\linewidth}{0.7pt}}\hfill{\footnotesize\bfseries\color{NCDGray}\ding{117}\ \ 下一套模拟题\ \ \ding{117}}\hfill{\color{NCDGray!45}\rule{0.34\linewidth}{0.7pt}}%
+  \par\vspace{0.35em}%
   \@ncddrillsetbox{#1}{#2}{#3}%
 }
 
 \newcommand{\ncdansset}[3]{%
-  \needspace{4.5cm}%
+  \par\goodbreak
   \begin{tcolorbox}[
     enhanced,
     colback=NCDBgTeal,
@@ -133,12 +122,61 @@
     boxrule=0.6pt,
     arc=2pt,
     left=8pt, right=8pt, top=4pt, bottom=4pt,
-    before skip=1.1em,
+    before skip=1.0em,
     after skip=0.3em,
     borderline west={3.5pt}{0pt}{NCDNavy}
   ]
     \badge{NCDNavy}{#1}\ \ \textbf{\color{NCDNavy}#2}\ \ {\small\color{NCDGray}（#3）}
   \end{tcolorbox}
+}
+
+\newtcolorbox{m2ordbank}[1]{
+  enhanced,
+  colback=NCDBgBlue,
+  colframe=NCDNavy,
+  coltitle=white,
+  fonttitle=\small\bfseries,
+  title={#1},
+  arc=2.5pt,
+  boxrule=0.8pt,
+  left=8pt, right=8pt, top=4pt, bottom=4pt,
+  toptitle=2.5pt, bottomtitle=2.5pt,
+  before skip=0.3em,
+  after skip=0.15em
+}
+
+\newtcolorbox{m2shorttext}[1]{
+  enhanced,
+  colback=NCDBgGray,
+  colframe=NCDGray,
+  coltitle=white,
+  fonttitle=\small\bfseries,
+  fontupper=\small,
+  title={#1},
+  arc=2pt,
+  boxrule=0.8pt,
+  borderline west={3pt}{0pt}{NCDRed},
+  left=8pt, right=8pt, top=4pt, bottom=4pt,
+  toptitle=2.5pt, bottomtitle=2.5pt,
+  before skip=0.28em,
+  after skip=0.22em
+}
+
+\newtcolorbox{m2mailcompact}[1]{
+  enhanced,
+  colback=NCDBgGray,
+  colframe=NCDGray,
+  coltitle=white,
+  fonttitle=\small\bfseries,
+  fontupper=\small,
+  title={#1},
+  arc=2pt,
+  boxrule=0.8pt,
+  borderline west={3pt}{0pt}{NCDRed},
+  left=8pt, right=8pt, top=4pt, bottom=4pt,
+  toptitle=2.5pt, bottomtitle=2.5pt,
+  before skip=0.22em,
+  after skip=0.22em
 }
 
 \newcommand{\ncddrillanswers}[2]{%

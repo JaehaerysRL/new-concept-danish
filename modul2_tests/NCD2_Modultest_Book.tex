@@ -1,10 +1,105 @@
 \documentclass[11pt, a4paper]{ctexart}
 \usepackage{../common/ncd-style}
 
+% =====================================================================
+% Local Part & Skill-Drill Macros (kept local so common/ncd-style.sty stays untouched)
+% =====================================================================
+\makeatletter
+\newif\if@afterpartbanner
+\@afterpartbannerfalse
+
+\newcommand{\ncdpartbanner}[4]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{part}{Del #1: #3}%
+  \markboth{Del #1: #2}{Del #1: #2}%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=NCDBgRed,
+    colframe=NCDRed,
+    boxrule=0.9pt,
+    arc=3pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    borderline west={4pt}{0pt}{NCDRed}
+  ]
+    {\small\bfseries\color{NCDRed} DEL #1} \quad {\large\bfseries\color{NCDNavy} #2}\\[2pt]
+    {\normalsize\bfseries\color{NCDTeal} #3}\\[3pt]
+    {\small\color{NCDGray} #4}
+  \end{tcolorbox}
+  \vspace{0.25em}
+}
+
+\newcommand{\ncddrillchapter}[5]{%
+  \if@afterpartbanner
+    \global\@afterpartbannerfalse
+    \vspace{0.2em}
+  \else
+    \clearpage
+  \fi
+  \phantomsection
+  \addcontentsline{toc}{section}{专项 #1：#2（#3）}%
+  \markboth{专项 #1：#2}{专项 #1：#2}%
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=NCDBgBlue,
+    colframe=NCDNavy,
+    boxrule=1pt,
+    arc=3pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    borderline north={3pt}{0pt}{NCDRed}
+  ]
+    {\LARGE\bfseries\color{NCDNavy} 专项 #1：\ #2}\\[3pt]
+    {\large\bfseries\color{NCDGray} #3}\\[5pt]
+    \rule{\linewidth}{0.4pt}\\[4pt]
+    \small
+    \textbf{\color{NCDRed}[题型规格与达标线]}\ #4\\[2pt]
+    \textbf{\color{NCDTeal}[高频解题策略]}\ #5
+  \end{tcolorbox}
+  \vspace{0.3em}
+}
+
+\newcommand{\ncddrillset}[3]{%
+  \vspace{0.6em}
+  \phantomsection
+  \addcontentsline{toc}{subsection}{#1：#2（#3）}%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=NCDBgTeal,
+    colframe=NCDTeal,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=8pt, right=8pt, top=4.5pt, bottom=4.5pt,
+    borderline west={3.5pt}{0pt}{NCDNavy}
+  ]
+    \textbf{\color{NCDNavy}#1} \quad \textbf{\color{NCDTeal}#2} \quad {\small\color{NCDGray}（#3）}
+  \end{tcolorbox}
+  \vspace{0.2em}
+}
+
+\newcommand{\ncddrillanswers}[2]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{subsection}{#1 答案汇总与逐题精析}%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=NCDBgGold,
+    colframe=NCDGold,
+    boxrule=0.8pt,
+    arc=3pt,
+    left=10pt, right=10pt, top=6pt, bottom=6pt,
+    borderline west={4pt}{0pt}{NCDRed}
+  ]
+    {\large\bfseries\color{NCDNavy} #2}
+  \end{tcolorbox}
+  \vspace{0.25em}
+}
+\makeatother
+
 \hypersetup{
-  pdftitle={新概念丹麦语 2 · DU3 Modul 2 全真模考四套卷},
+  pdftitle={新概念丹麦语 2 · DU3 Modul 2 专项训练与全真模考四套卷},
   pdfauthor={Jaehaerys},
-  pdfsubject={Ny Koncept Dansk 2 · 4 Komplette Modultests til DU3 Modul 2}
+  pdfsubject={Ny Koncept Dansk 2 · Færdighedstræning (32 Læse- + 8 Skriveopgaver) & 4 Komplette Modultests til DU3 Modul 2}
 }
 
 \begin{document}
@@ -14,27 +109,28 @@
 % =====================================================================
 \begin{titlepage}
   \centering
-  \vspace*{2.2cm}
-  {\color{NCDRed}\rule{\linewidth}{2.5pt}}\\[1.1cm]
-  {\fontsize{30}{36}\selectfont\bfseries\color{NCDNavy} 新概念丹麦语 2 · 全真模考四套卷}\\[0.5cm]
-  {\LARGE\itshape\color{NCDTeal} Ny Koncept Dansk 2 · 4 Komplette Modultests til DU3 Modul 2}\\[0.8cm]
-  {\large\bfseries\color{NCDGray} 冲刺实战篇（四套完整真题卷） \quad|\quad 对标 SIRI / Modultest.dk 最新考纲 (A2)}\\[1.1cm]
-  {\color{NCDRed}\rule{\linewidth}{2.5pt}}\\[1.8cm]
+  \vspace*{2.0cm}
+  {\color{NCDRed}\rule{\linewidth}{2.5pt}}\\[1.0cm]
+  {\fontsize{28}{34}\selectfont\bfseries\color{NCDNavy} 新概念丹麦语 2 · 专项训练与全真模考}\\[0.45cm]
+  {\LARGE\itshape\color{NCDTeal} Ny Koncept Dansk 2 · Færdighedstræning \& 4 Komplette Modultests}\\[0.75cm]
+  {\large\bfseries\color{NCDGray} 分题型专项突破（阅读 4$\times$8 套 + 写作 8 套） + 四套全真模考卷 \quad|\quad 对标 SIRI / Modultest.dk (A2)}\\[1.0cm]
+  {\color{NCDRed}\rule{\linewidth}{2.5pt}}\\[1.5cm]
 
   \begin{tcolorbox}[
     colback=NCDBgBlue,
     colframe=NCDNavy,
-    width=0.90\linewidth,
+    width=0.92\linewidth,
     arc=4pt,
     boxrule=0.8pt,
     left=14pt, right=14pt, top=12pt, bottom=12pt
   ]
-    \textbf{\color{NCDNavy}本册使用定位：}效仿剑桥雅思真题集“一册四套全真卷”体例，紧扣丹麦官方 \textbf{DU3 Modul 2 (2024/2025 最新题型)} 编写四套零重复全真模考试卷（\textit{Modultest 1--4}），与官方样卷 A--E 形成完美互补。\\[4pt]
-    每套严格覆盖：\textbf{阅读四题型（40 分钟 / 24 分制 / 16 分及格）} $\rightarrow$ \textbf{书面邮件双任务（70+ 词私人邮件 \& 半正式邮件）} $\rightarrow$ \textbf{口语全真 Mindmap 与 6 格信息差题卡} $\rightarrow$ \textbf{官方评分卡 + 逐题同义转述解析 + 精译词表 + A2/A2+ 双档高分范文与口语逐字稿}。
+    \textbf{\color{NCDNavy}本册使用定位：}紧扣丹麦官方 \textbf{DU3 Modul 2 (2024/2025 最新题型)}，采取\textbf{「先分题型集中刷题 $\rightarrow$ 再整卷全真限时模考」}两阶段闭环结构，与官方样卷 A--E 零重复互补。\\[5pt]
+    \textbf{\color{NCDRed}Del I · 分题型高频专项训练（40 套）}：置于全真模考卷之前，逐一攻克阅读四题型（\textbf{Opgave 1 / 2 / 3 / 4 各 8 套}，共 32 套）与书面邮件表达（\textbf{Skrivning 8 套}：6 套好友回信 + 2 套半正式进阶），每章文末均附速查评分卡、同义转述/矛盾/语法解析及 A2/A2+ 双档范文。\\[5pt]
+    \textbf{\color{NCDTeal}Del II · 全真模考四套卷（Modultest 1--4）}：效仿剑桥雅思真题集体例，每套完整覆盖\textbf{阅读 40 分钟 24 分制（16 分及格）} $\rightarrow$ \textbf{书面邮件双任务（70+ 词）} $\rightarrow$ \textbf{口语 Mindmap 与 6 格信息差题卡} $\rightarrow$ \textbf{官方评分卡、逐题精析与口语逐字稿}。
   \end{tcolorbox}
 
   \vfill
-  {\large\color{NCDGray} 建议节奏：每 2--3 天限时完成 1 套 $\rightarrow$ 对照评分卡算分 $\rightarrow$ 精读 Del 4 同义定位与双档范文 $\rightarrow$ 大声朗读口语稿}
+  {\large\color{NCDGray} 建议节奏：前 1--2 周按题型刷完 Del I（每日 2--3 套） $\rightarrow$ 考前 10 天每 2--3 天限时完成 1 套 Del II 全真卷}
 \end{titlepage}
 
 % Table of Contents
@@ -45,18 +141,18 @@
 % Official Exam Blueprint & Scoring Overview
 % =====================================================================
 \phantomsection
-\addcontentsline{toc}{section}{DU3 Modul 2 官方考纲、评分标准与考场时间分配总览}
-\markboth{DU3 Modul 2 考纲与评分总览}{DU3 Modul 2 考纲与评分总览}
-\section*{DU3 Modul 2 官方考纲、评分标准与考场时间分配总览}
+\addcontentsline{toc}{section}{DU3 Modul 2 官方考纲、评分标准与全书导航总览}
+\markboth{DU3 Modul 2 考纲与全书导航}{DU3 Modul 2 考纲与全书导航}
+\section*{DU3 Modul 2 官方考纲、评分标准与全书导航总览}
 
-在正式计时刷四套模考卷之前，请先确认 \textbf{DU3（Danskuddannelse 3）Modul 2} 的官方考场规则、题型结构与评分底线（依据 SIRI 与 Gyldendal \textit{Modultest.dk} 2024/2025 现行标准）：
+在开始分题型刷题与全真模考之前，请先确认 \textbf{DU3（Danskuddannelse 3）Modul 2} 的官方考场规则、题型结构与评分底线（依据 SIRI 与 Gyldendal \textit{Modultest.dk} 2024/2025 现行标准）：
 
 \begin{tipbox}{三大模块考核总表（自测计时与算分基准）}
 \small
 \renewcommand{\arraystretch}{1.24}
 \begin{tabularx}{\linewidth}{@{} >{\bfseries\color{NCDNavy}\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X @{}}
 \toprule
-\textbf{考核模块} & \textbf{题型与题量规格} & \textbf{计时与及格线} & \textbf{本套四卷备考建议} \\
+\textbf{考核模块} & \textbf{题型与题量规格} & \textbf{计时与及格线} & \textbf{本册两阶段备考建议} \\
 \midrule
 \textbf{Del 1}\newline Læsning\newline（阅读理解） &
 四道大题合订发放（禁用任何词典或手机）：\newline
@@ -68,28 +164,71 @@
 满分 \textbf{24 分}\newline
 及格：\textbf{16--24 分}\newline
 建议配速：8 + 8 + 8 + 12 min（留 4 min 复查） &
-严格设置 40 分钟倒计时完成。及格线为 67\%（16/24）；若要稳步迈向 Modul 3，建议四套均刷到 \textbf{20 分以上}。重点总结 Opgave 1/4 的“同义转述（Parafrasering）”词对。 \\
+先在 \textbf{Del I 专项训练}中分题型各刷 8 套（共 32 套）建立稳定手感与同义转述敏感度；再进入 \textbf{Del II 四套模考卷}严格 40 分钟倒计时合卷自测，冲刺 \textbf{20 分以上}。 \\
 \midrule
 \textbf{Del 2}\newline Skrivning\newline（书面表达） &
 · 官方必考 \textbf{Opgave 1}：阅读朋友来信，回复邮件，覆盖全部 4 个问题。\newline
-· \textbf{Bonus Opgave 1B}（本册拓展）：半正式生活/职场/客服邮件训练。 &
+· \textbf{半正式拓展}：生活/租房/实习/请假半正式实用邮件训练。 &
 \textbf{minimum 70 ord}\newline
 （建议目标 \textbf{85--110 词}，兼顾 A2+ 句法密度） &
-开头使用 \textit{Hej [Navn]} 直接换行，结尾写 \textit{Mange hilsner}；每篇主动检验：\ding{172} 从句 \textit{ikke/altid} 是否在动词前；\ding{173} \textit{har/er} 完成时 vs 过去时；\ding{174} 句首状语 V2 倒装。 \\
+先完成 \textbf{Del I 写作 8 套专项}（对照 A2/A2+ 双档范文打磨句型），每次写作主动检验：\ding{172} 从句 \textit{ikke/altid} 是否在动词前；\ding{173} \textit{har/er} 完成时 vs 过去时；\ding{174} 句首状语 V2 倒装。 \\
 \midrule
 \textbf{Del 3}\newline Mundtlig\newline（口语交际） &
 · \textbf{Opgave 1 (Emneopgave)}：自带 2 张关键词（\textit{stikord}）Mindmap（至少 1 张属工作/实习/学习/语言学校），抽签 1 张陈述 + 考官追问。\newline
 · \textbf{Opgave 2 (Informationskløft)}：看图与提示词（2 主题 $\times$ 3 格），用第三人称向搭档发问 6 个问题。 &
 · Opgave 1：Del 1 陈述 \textbf{1--2 分钟} + Del 2 追问 \textbf{3--4 分钟}（两部分均须通过）。\newline
 · Opgave 2：仅提问方计分，满分 \textbf{6 分}，\textbf{4--6 分及格}。 &
-Mindmap 纸上\textbf{只能写单词/短语（stikord），不能写整句}。Opgave 2 切忌对右上角人物头像发问；务必用第三人称 \textit{hun/han} 对准 6 个格子发问。 \\
+Mindmap 纸上\textbf{只能写单词/短语（stikord），不能写整句}。Opgave 2 切忌对右上角人物头像发问；务必用第三人称 \textit{hun/han} 对准 6 个格子发问（详见 Del II 四套卷）。 \\
 \bottomrule
 \end{tabularx}
 \end{tipbox}
 
-\begin{grammatikbox}{本册四套模考卷全景导航（零重复主题矩阵）}
+\paragraph*{Del I 分题型 40 套专项训练全景导航（零重复主题矩阵）}
+
 \small
 \renewcommand{\arraystretch}{1.22}
+\begin{longtable}{@{} >{\centering\bfseries\color{NCDNavy}\arraybackslash}p{0.7cm} @{\hspace{0.2cm}} >{\raggedright\arraybackslash}p{3.05cm} @{\hspace{0.2cm}} >{\raggedright\arraybackslash}p{3.05cm} @{\hspace{0.2cm}} >{\raggedright\arraybackslash}p{3.05cm} @{\hspace{0.2cm}} >{\raggedright\arraybackslash}p{3.05cm} @{\hspace{0.2cm}} >{\raggedright\arraybackslash}p{3.1cm} @{}}
+\toprule
+\textbf{套号} & \textbf{Opgave 1（广告匹配）} & \textbf{Opgave 2（划矛盾句）} & \textbf{Opgave 3（选词完形）} & \textbf{Opgave 4（三人短文）} & \textbf{Skrivning（70+ 词邮件）} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{套号} & \textbf{Opgave 1（续）} & \textbf{Opgave 2（续）} & \textbf{Opgave 3（续）} & \textbf{Opgave 4（续）} & \textbf{Skrivning（续）} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & 图书馆文化活动与讲座 & 海边遗失车钥匙 & 丹麦公共图书馆 & 日常买菜与下厨习惯 & 周末逛跳蚤市场 \\
+2 & 亲子与儿童课余班 & 首次丹麦诊所看病 & 公共交通与 Rejsekort & 养宠与照顾宠物 & 在家做饭与烘焙 \\
+3 & 博物馆与文化展馆 & 烤蛋糕招待父母 & 垃圾分类与回收站 & 手机与屏幕时间 & 推荐好电影或剧集 \\
+4 & 咖啡馆与早午餐店 & 组装新买书架 & 社区协会生活 & 理想的周末过法 & 丹麦小城一日游 \\
+5 & 户外自然徒步短游 & 搭错反方向火车 & 仲夏节 Sankthans & 读书、播客与新闻 & 生病与康复近况 \\
+6 & 运动俱乐部与健身 & 帮邻居照看猫咪 & 咖啡与下午茶文化 & 在家办公或去办公室 & 圣诞与新年计划 \\
+7 & 共享办公与自习室 & 秋日风暴停电夜 & 托儿所与幼儿园 & 日常理财与省钱 & 【半正式】看房回信 \\
+8 & 各类聚餐餐厅选择 & 手机落水送修记 & 天气与四季生活 & 住城市还是住乡村 & 【半正式】实习首日 \\
+\end{longtable}
+\normalsize
+
+% =====================================================================
+% PART I: BY-TYPE SKILL DRILLS (32 READING + 8 WRITING SETS)
+% =====================================================================
+\ncdpartbanner{I}{Færdighedstræning efter opgavetype}{分题型高频专项训练（阅读 4$\times$8 = 32 套 + 写作 8 套）}{先按单题型密集突破同义定位、逻辑矛盾识别、完形语法搭配与邮件高分模板；每章文末集中提供速查评分卡、逐题解析与 A2/A2+ 双档范文，方便无剧透刷题。}
+\makeatletter\@afterpartbannertrue\makeatother
+
+\input{drills/Opgave1_Drills.tex}
+\input{drills/Opgave2_Drills.tex}
+\input{drills/Opgave3_Drills.tex}
+\input{drills/Opgave4_Drills.tex}
+\input{drills/Skrivning_Drills.tex}
+
+% =====================================================================
+% PART II: FOUR COMPLETE MOCK EXAMS (MODULTEST 1-4)
+% =====================================================================
+\ncdpartbanner{II}{4 Komplette Modultests}{DU3 Modul 2 全真模考四套卷（Modultest 1--4）}{完成第一部分 40 套分题型专项训练后，请在此进入四套零重复全真套卷实战，严格按照官方 40 分钟阅读计时、70+ 词书面表达与口语双任务流程进行考前模拟。}
+
+\begin{grammatikbox}{本册四套全真模考卷全景导航（零重复主题矩阵）}
+\small
+\renewcommand{\arraystretch}{1.24}
 \begin{tabularx}{\linewidth}{@{} >{\bfseries\color{NCDNavy}\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}X @{}}
 \toprule
 \textbf{试卷编号} & \textbf{阅读四题主题（Opg 1--4）} & \textbf{写作双任务主题} & \textbf{口语题卡覆盖（Opg 1 \& 2）} \\
@@ -102,9 +241,16 @@ Modultest 4 & 农场与特色食品店 / 搬入联排别墅 / 冬泳与桑拿 / 
 \end{tabularx}
 \end{grammatikbox}
 
-% =====================================================================
-% Four Complete Mock Exams
-% =====================================================================
+\begin{tipbox}{全真限时模考四步打卡流程}
+\small
+\begin{enumerate}
+  \item \textbf{合卷限时（40 min 阅读）}：一次性连续完成 Opgave 1--4，全程禁用词典与手机，记录每大题耗时。
+  \item \textbf{独立完稿（25 min 写作）}：先用 2 分钟列 4 个问题关键词，再写出 85--110 词完整回信并自查从句语序与 V2 倒装。
+  \item \textbf{开口实战（10 min 口语）}：仅看 \textit{stikord} 导图录音陈述 1.5 分钟，并针对 Opgave 2 六格用第三人称 \textit{hun/han} 口头发问。
+  \item \textbf{对照精析（Del 4 复盘）}：翻至每套卷末 \textbf{Del 4} 评分卡算分（阅读目标 $\ge$ 20/24），逐条记录同义转述词对并朗读高分示范稿。
+\end{enumerate}
+\end{tipbox}
+
 \input{tests/Test01.tex}
 \input{tests/Test02.tex}
 \input{tests/Test03.tex}

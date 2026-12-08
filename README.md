@@ -20,7 +20,7 @@
 | **总目录与螺旋式语法大纲**<br>*00 NCD Syllabus* | 全 5 册 104 课<br>(A1 → C1) | 五册螺旋语法总矩阵、104 课分课语法靶点、30 天 DU3 Modul 2 速通路线 | 13 页 | [下载 `00_NCD_Syllabus.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/00_NCD_Syllabus.pdf) | [`dist/` 版](./dist/00_%E6%96%B0%E6%A6%82%E5%BF%B5%E4%B8%B9%E9%BA%A6%E8%AF%AD_%E6%80%BB%E7%9B%AE%E5%BD%95%E4%B8%8E%E8%AF%AD%E6%B3%95%E5%A4%A7%E7%BA%B2.pdf) |
 | **NCD 1 · 起步篇**<br>*Første Skridt* | DU3 Modul 1<br>(A1 → A2-) | 全 6 单元 24 课：软 `d`/吞音/重音 IPA、情景对话、V2 倒装、基础时态与独白模板 | 156 页 | [下载 `NCD1_Foerste_Skridt.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD1_Foerste_Skridt.pdf) | [`dist/` 版](./dist/NCD1_Foerste_Skridt.pdf) |
 | **NCD 2 · 进阶篇**<br>*Fra Sætning til Tekst* | DU3 Modul 2<br>(A2) | 全 4 单元 24 课：从句语序、完成时 vs 过去时、核心连词、70+ 词邮件写作与阅读题型训练 | 181 页 | [下载 `NCD2_Fra_Saetning_til_Tekst.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD2_Fra_Saetning_til_Tekst.pdf) | [`dist/` 版](./dist/NCD2_Fra_Saetning_til_Tekst.pdf) |
-| **DU3 Modul 2 全真模考四套卷**<br>*4 Komplette Modultests* | SIRI / Modultest<br>2024–2025 (A2) | `Modultest 1–4` 完整试卷（阅读 24 分 + 邮件 + 口语 Mindmap/信息差）+ 评分卡 + 逐题精析 + A2/A2+ 范文 | 76 页 | [下载 `NCD2_DU3_Modul2_Modultest_1_4.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD2_DU3_Modul2_Modultest_1_4.pdf) | [`dist/` 版](./dist/NCD2_DU3_Modul2_Modultest_1_4.pdf) |
+| **DU3 Modul 2 专项训练与全真模考**<br>*Færdighedstræning & 4 Modultests* | SIRI / Modultest<br>2024–2025 (A2) | **Del I 分题型专项**（阅读 `Opgave 1–4` 各 8 套 + 写作 `Skrivning` 8 套）+ **Del II `Modultest 1–4`** 完整试卷、评分卡、逐题精析与 A2/A2+ 双档范文 | 157 页 | [下载 `NCD2_DU3_Modul2_Modultest_1_4.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD2_DU3_Modul2_Modultest_1_4.pdf) | [`dist/` 版](./dist/NCD2_DU3_Modul2_Modultest_1_4.pdf) |
 | **NCD 3 · 社会篇**<br>*Hverdag og Samfund* | DU3 Modul 3<br>(B1) | 全 4 单元 20 课：`-s`/`blive` 被动、介词 + 形式宾语 `det` + 从句、无 `hvis` 条件倒装、投诉/推荐信与长语篇 | 152 页 | [下载 `NCD3_Hverdag_og_Samfund.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD3_Hverdag_og_Samfund.pdf) | [`dist/` 版](./dist/NCD3_Hverdag_og_Samfund.pdf) |
 | **DU3 Modul 3 全真模考四套卷**<br>*4 Komplette Modultests til Modul 3* | SIRI / Modultest<br>2025–2026 (B1) | `Modultest 1–4` 完整试卷（50 min/24 分制阅读五题型 + 投诉/推荐与 90+ 词邮件 + Mindmap/四图互动）+ 双档 B1/B1+ 范文 | 94 页 | [下载 `NCD3_DU3_Modul3_Modultest_1_4.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD3_DU3_Modul3_Modultest_1_4.pdf) | [`dist/` 版](./dist/NCD3_DU3_Modul3_Modultest_1_4.pdf) |
 | **NCD 4 · 思辨篇**<br>*Holdning og Debat* | DU3 Modul 4<br>(B1+ → B2-) | 全 4 单元 20 课：情态小品词、口语转书面、让步反驳、因果条件长句与 `Debatindlæg` 观点辩论写作 | 172 页 | [下载 `NCD4_Holdning_og_Debat.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD4_Holdning_og_Debat.pdf) | [`dist/` 版](./dist/NCD4_Holdning_og_Debat.pdf) |
@@ -40,7 +40,7 @@
 | **总大纲** | 《总目录与螺旋式语法大纲》 | 体系总图 | 全阶段 | 104 课总规划 | ✅ 已完成 |
 | **NCD 1** | *Første Skridt*（起步篇） | NCE 1 | Modul 1 (`A1 → A2-`) | 6 单元 · 24 课 | ✅ 已完成 |
 | **NCD 2** | *Fra Sætning til Tekst*（进阶篇） | NCE 2 前半 | Modul 2 (`A2`) | 4 单元 · 24 课 | ✅ 已完成 |
-| **M2 模考卷** | *DU3 Modul 2 全真模考四套卷* | 剑桥雅思真题集体例 | Modultest.dk (2024/2025) | 4 套零重复真题卷 | ✅ 已完成 |
+| **M2 模考卷** | *DU3 Modul 2 专项训练与全真模考* | 专项突破 + 剑桥雅思套卷 | Modultest.dk (2024/2025) | 40 套专项 + 4 套全真卷 | ✅ 已完成 |
 | **NCD 3** | *Hverdag og Samfund*（社会篇） | NCE 2 后半 → NCE 3 前半 | Modul 3 (`B1`) | 4 单元 · 20 课 | ✅ 已完成 |
 | **M3 模考卷** | *DU3 Modul 3 全真模考四套卷* | 剑桥雅思真题集体例 | Modultest.dk (2025/2026) | 4 套零重复真题卷 | ✅ 已完成 |
 | **NCD 4** | *Holdning og Debat*（思辨篇） | NCE 3 | Modul 4 (`B1+ → B2-`) | 4 单元 · 20 课 | ✅ 已完成 |
@@ -52,7 +52,7 @@
 - **精准 IPA 丹麦语标音**：采用 `Charis SIL` 字体完整渲染声门喉塞音 `[ˀ]` 与软 `d` `[ð]`，辅以连读与吞音感知提示。
 - **完整屈折生词表**：名词标注完整四态（不定/定指/复数/定指复数），动词标注完成时助动词 `[har]` / `[er]` 与不规则变化。
 - **中文语法对比拆解**：直击英语思维惯性易错点（V2 倒装、从句 `ikke/altid` 前置、`sin/sit/sine` 反身物主代词、完成时 vs 过去时切换）。
-- **全真 DU3 Modul 2 模考卷**：`Modultest 1–4` 严格还原 40 分钟 24 分制阅读四题型（16 分及格）、70+ 词私人与半正式邮件双任务、Mindmap 独白与 6 格 `Informationskløft` 信息差题卡，并附同义转述解析与高分示范。
+- **全真 DU3 Modul 2 专项训练与模考卷**：先提供 **40 套分题型高频专项训练**（阅读 `Opgave 1–4` 各 8 套共 32 套 + 写作 `Skrivning` 8 套含 6 套好友回信与 2 套半正式进阶，每章附速查评分卡、解析与 A2/A2+ 双档范文），再衔接 `Modultest 1–4` 四套完整真题卷（40 分钟 24 分制阅读、70+ 词邮件、Mindmap 独白与 6 格 `Informationskløft` 信息差题卡）。
 - **全真 DU3 Modul 3 模考卷**：`Modultest 1–4` 严格对标 2025/2026 官方考纲——50 分钟 24 分制阅读五部分（15 分及格，含气泡聊天补全 `Opg 2A/2B`、段内插句 `Opg 3`、三人匹配 `Opg 4`）、投诉/推荐信 + 90+ 词邮件双任务、`Mindmap` 禁选提醒与四图 `Paropgave` 互动卡，并配 B1/B1+ 双档范文与 IPA 口语逐字稿。
 - **全真 DU3 Modul 4 模考卷**：`Modultest 1–4` 严格对标 2026 官方考纲——50 分钟 29 分制阅读四部分（`8 + 5 + 10 + 6`，含无词库开放完形 `Opg 3` 10 题）、125+ 词朋友邮件 + 100+ 词 `Blogindlæg` 观点辩论帖双任务、纯 `stikord` `Emneopgave` 陈述卡与先单人（`ca. 3 min./人`）后双人（`ca. 4 min.`）`Paropgave` 社会利弊互动卡，并配 B1+/B2- 双档范文与 IPA 口语辩论逐字稿。
 - **NCD 5 高阶精研体系**：紧扣 PD3 与 Studieprøven 考核要求——覆盖统计图表黄金三步分析法、丹麦语低调反讽与曲言（*Underdrivelse/Litote*）、报刊社论与引述立场光谱、丹麦文化核心不可译词（*dannelse/tryghed/fællesskab*）以及双背景材料多源综述（*Syntese*）。
@@ -77,7 +77,8 @@ new-concept-danish/
 │   ├── NCD2_Book.tex                  # 第二册主入口（Fra Sætning til Tekst，对标 Modul 2）
 │   └── lessons/L01.tex ... L24.tex    # 单课独立模块
 ├── modul2_tests/
-│   ├── NCD2_Modultest_Book.tex        # DU3 Modul 2 全真模考四套卷主入口
+│   ├── NCD2_Modultest_Book.tex        # DU3 Modul 2 专项训练与全真模考四套卷主入口
+│   ├── drills/                        # 分题型专项训练（Opgave 1–4 各 8 套 + Skrivning 8 套）
 │   └── tests/Test01.tex ... Test04.tex# 4 套全真模考试卷（阅读/写作/口语/详解）
 ├── ncd3/
 │   ├── NCD3_Book.tex                  # 第三册主入口（Hverdag og Samfund，对标 Modul 3）
@@ -97,7 +98,7 @@ new-concept-danish/
 ├── interactive/                       # 交互练习：题库抽取、YAML 题库、网页模板与构建脚本
 ├── audio/                             # 课文朗读稿、角色配音表与 TTS 合成脚本（录音输出到 dist/practice/audio/）
 ├── dist/                              # 编译生成的带书签完整分册 PDF + practice/index.html 练习页
-├── publish.ps1                        # 一键多轮 XeLaTeX 编译与可选 Google Drive 同步脚本
+├── publish.ps1                        # 增量多轮 XeLaTeX 编译（支持 -Only / -Force）与可选 Google Drive 增量同步脚本
 ├── CLAUDE.md                          # 给 Claude Code 的项目维护说明
 └── LICENSE                            # GPL-3.0
 ```
@@ -148,19 +149,18 @@ new-concept-danish/
 git clone https://github.com/JaehaerysRL/new-concept-danish.git
 cd new-concept-danish
 
-# 2. 一键编译全套 9 本 PDF 到 dist/（脚本会自动运行多遍 XeLaTeX 直到目录/书签/表格宽度收敛）
-.\publish.ps1          # Windows PowerShell
-# pwsh ./publish.ps1   # macOS / Linux PowerShell
+# 2. 增量编译：默认只重新编译源码有改动的分册（无改动时自动跳过）
+.\publish.ps1                          # Windows PowerShell
+# pwsh ./publish.ps1                   # macOS / Linux PowerShell
+
+# 指定只编译某些分册，或强制全量重编 9 册
+.\publish.ps1 -Only modul2_tests       # 仅编译 DU3 Modul 2 模考卷
+.\publish.ps1 -Force                   # 强制全量重编全部 9 册 PDF
 ```
 
 > [!NOTE]
-> 如果你只修改了某一本教材，也可进入对应目录单独用 `xelatex` 编译两至三遍：
-> ```powershell
-> cd modul3_tests
-> xelatex -interaction=nonstopmode -halt-on-error NCD3_Modultest_Book.tex
-> xelatex -interaction=nonstopmode -halt-on-error NCD3_Modultest_Book.tex
-> ```
-> 脚本中的 `.\publish.ps1 -SyncDrive` 参数依赖个人环境已认证的 `gdrive` CLI 与目标云盘文件夹 ID，仅供作者本人同步 Google Drive 使用；普通本地编译不加 `-SyncDrive` 即可。
+> `publish.ps1` 会结合 `git` 提交/工作区状态与文件时间戳检测每册源码及 `common/` 样式是否变化，未改动分册自动 `[SKIP]`，避免污染 `dist/` 中未修改的 PDF。
+> 脚本中的 `.\publish.ps1 -SyncDrive` 参数依赖个人环境已认证的 `gdrive` CLI 与目标云盘文件夹 ID，仅供作者本人增量同步有变动或云端缺失的 PDF 使用；普通本地编译不加 `-SyncDrive` 即可。
 
 ---
 
@@ -202,12 +202,12 @@ python interactive/build.py             # 生成练习页
 
 本项目配置了 [`.github/workflows/build-and-release.yml`](./.github/workflows/build-and-release.yml) 自动化流水线：
 
-1. **自动编译校验（CI）**：每次向 `main` 分支推送代码、提交 Pull Request 或发布 `v*` 标签时，GitHub Actions 会在 `ubuntu-latest` 中自动安装 `XeLaTeX` + `Charis SIL` + `Noto CJK` 并执行 `pwsh ./publish.ps1`。
-2. **工作流产物归档**：每次构建都会将最新 9 本 PDF 上传为 Workflow Artifact（`ncd-books-pdf`）。
-3. **GitHub Release 自动发布/刷新（CD）**：
-   - 推送版本标签（例如 `git tag -a v1.6.0 -m "..." && git push origin v1.6.0`）时，自动创建对应的版本 Release 并附上 9 本 PDF；
-   - 平时直接向 `main` 推送更新或修错时，自动将最新编译的 PDF 覆盖更新（`--clobber`）到当前最新 Release 中，确保 [Releases 页面](https://github.com/JaehaerysRL/new-concept-danish/releases/latest) 始终提供最新可下载版本。
-4. **交互练习部署**：同一流水线会运行 `interactive/build.py`，把练习页作为 `NCD_Practice.html` 附到 Release，并部署到 [GitHub Pages](https://jaehaerysrl.github.io/new-concept-danish/practice/)。
+1. **增量变更检测与按需编译（CI）**：每次向 `main` 推送、提交 Pull Request 或发布 `v*` 标签时，`detect-changes` 作业会比对变动路径，**仅对实际有源码修改（或 `common/` 样式修改）的分册执行 `pwsh ./publish.ps1 -Only ...`**；若本次提交未改动任何 LaTeX 分册，则直接跳过 TeX Live 安装与 PDF 编译。
+2. **仅归档变动产物**：仅将本次重新编译的 PDF（及有变动的 `NCD_Practice.html`）上传为 Workflow Artifact（`ncd-books-pdf`）。
+3. **GitHub Release 增量更新 / 完整发版（CD）**：
+   - 平时向 `main` 推送更新时，**仅将本次重新编译的附件**覆盖更新（`--clobber`）到当前最新 Release，不重复上传未改动文件；
+   - 推送新版本标签（例如 `git tag -a v1.8.0 -m "..." && git push origin v1.8.0`）创建全新 Release 时，仅重新编译与上一版本相比有变动的分册，并与仓库 `dist/` 中未改动分册一并打包发布，确保 [Releases 页面](https://github.com/JaehaerysRL/new-concept-danish/releases/latest) 的全部下载直链始终完整可用。
+4. **按需部署交互练习**：仅当 `interactive/`、`audio/` 或 `dist/practice/` 有变动时才重新运行 `interactive/build.py` 并触发 `deploy-practice` 部署 [GitHub Pages](https://jaehaerysrl.github.io/new-concept-danish/practice/)；手动触发 `workflow_dispatch` 时可选 `force_all` 全量重编。
 
 ---
 

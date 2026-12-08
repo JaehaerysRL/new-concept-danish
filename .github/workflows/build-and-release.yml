@@ -10,6 +10,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      force_all:
+        description: "Force rebuild and re-upload all books and interactive practice"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -19,8 +24,142 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  detect-changes:
+    name: Detect Changed Books & Assets
+    runs-on: ubuntu-latest
+    outputs:
+      books: ${{ steps.changes.outputs.books }}
+      has_books: ${{ steps.changes.outputs.has_books }}
+      practice_build_changed: ${{ steps.changes.outputs.practice_build_changed }}
+      pages_changed: ${{ steps.changes.outputs.pages_changed }}
+      is_tag: ${{ steps.changes.outputs.is_tag }}
+
+    steps:
+      - name: Checkout repository (full history for change detection)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compute changed books and interactive practice inputs
+        id: changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config core.quotepath false
+
+          ALL_BOOKS=(syllabus ncd1 ncd2 modul2_tests ncd3 modul3_tests ncd4 modul4_tests ncd5)
+          declare -A DIST_PDF=(
+            [syllabus]="dist/00_新概念丹麦语_总目录与语法大纲.pdf"
+            [ncd1]="dist/NCD1_Foerste_Skridt.pdf"
+            [ncd2]="dist/NCD2_Fra_Saetning_til_Tekst.pdf"
+            [modul2_tests]="dist/NCD2_DU3_Modul2_Modultest_1_4.pdf"
+            [ncd3]="dist/NCD3_Hverdag_og_Samfund.pdf"
+            [modul3_tests]="dist/NCD3_DU3_Modul3_Modultest_1_4.pdf"
+            [ncd4]="dist/NCD4_Holdning_og_Debat.pdf"
+            [modul4_tests]="dist/NCD4_DU3_Modul4_Modultest_1_4.pdf"
+            [ncd5]="dist/NCD5_Tanke_og_Perspektiv.pdf"
+          )
+
+          IS_TAG="false"
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            IS_TAG="true"
+          fi
+
+          SELECTED_BOOKS=()
+          PRACTICE_BUILD_CHANGED="false"
+          PAGES_CHANGED="false"
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_all }}" = "true" ]; then
+            SELECTED_BOOKS=("${ALL_BOOKS[@]}")
+            PRACTICE_BUILD_CHANGED="true"
+            PAGES_CHANGED="true"
+          else
+            CHANGED_FILES=""
+            if [ "${{ github.event_name }}" = "pull_request" ]; then
+              CHANGED_FILES="$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.sha }}")"
+            elif [ "$IS_TAG" = "true" ]; then
+              PREV_TAG="$(git tag -l 'v*' --sort=-v:refname | grep -Fxv "${GITHUB_REF_NAME}" | head -n 1 || true)"
+              if [ -n "$PREV_TAG" ]; then
+                echo "Comparing tag ${GITHUB_REF_NAME} against previous tag ${PREV_TAG}"
+                CHANGED_FILES="$(git diff --name-only "$PREV_TAG" "${{ github.sha }}")"
+              else
+                SELECTED_BOOKS=("${ALL_BOOKS[@]}")
+                PRACTICE_BUILD_CHANGED="true"
+                PAGES_CHANGED="true"
+              fi
+            else
+              BEFORE="${{ github.event.before }}"
+              if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+                CHANGED_FILES="$(git diff --name-only "$BEFORE" "${{ github.sha }}")"
+              else
+                CHANGED_FILES="$(git diff-tree --no-commit-id --name-only -r "${{ github.sha }}")"
+              fi
+            fi
+
+            if [ "${#SELECTED_BOOKS[@]}" -eq 0 ]; then
+              if printf '%s\n' "$CHANGED_FILES" | grep -qE '^common/'; then
+                SELECTED_BOOKS=("${ALL_BOOKS[@]}")
+              else
+                for b in "${ALL_BOOKS[@]}"; do
+                  pdf="${DIST_PDF[$b]}"
+                  if printf '%s\n' "$CHANGED_FILES" | grep -qE "^${b}/"; then
+                    SELECTED_BOOKS+=("$b")
+                    continue
+                  fi
+                  if [ ! -f "$pdf" ]; then
+                    SELECTED_BOOKS+=("$b")
+                    continue
+                  fi
+                  pdf_commit="$(git log -1 --format=%H -- "$pdf" || true)"
+                  if [ -n "$pdf_commit" ]; then
+                    ahead="$(git rev-list --count "${pdf_commit}..HEAD" -- common "$b")"
+                    if [ "$ahead" -gt 0 ]; then
+                      SELECTED_BOOKS+=("$b")
+                    fi
+                  fi
+                done
+              fi
+
+              if [ ! -f "dist/practice/index.html" ] || printf '%s\n' "$CHANGED_FILES" | grep -qE '^(interactive/|audio/scripts/|audio/manifest\.json$|audio/cast\.yaml$|audio/common\.py$)'; then
+                PRACTICE_BUILD_CHANGED="true"
+              fi
+
+              if [ "$PRACTICE_BUILD_CHANGED" = "true" ] || printf '%s\n' "$CHANGED_FILES" | grep -qE '^dist/practice/'; then
+                PAGES_CHANGED="true"
+              fi
+            fi
+          fi
+
+          BOOKS_CSV="$(IFS=,; echo "${SELECTED_BOOKS[*]}")"
+          HAS_BOOKS="false"
+          if [ -n "$BOOKS_CSV" ]; then
+            HAS_BOOKS="true"
+          fi
+
+          echo "books=${BOOKS_CSV}" >> "$GITHUB_OUTPUT"
+          echo "has_books=${HAS_BOOKS}" >> "$GITHUB_OUTPUT"
+          echo "practice_build_changed=${PRACTICE_BUILD_CHANGED}" >> "$GITHUB_OUTPUT"
+          echo "pages_changed=${PAGES_CHANGED}" >> "$GITHUB_OUTPUT"
+          echo "is_tag=${IS_TAG}" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "### Incremental Build Plan"
+            echo ""
+            echo "| Target | Status |"
+            echo "| :--- | :--- |"
+            echo "| Changed PDF books | \`${BOOKS_CSV:-none}\` |"
+            echo "| Rebuild interactive practice | \`${PRACTICE_BUILD_CHANGED}\` |"
+            echo "| Deploy GitHub Pages | \`${PAGES_CHANGED}\` |"
+            echo "| Tag release | \`${IS_TAG}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          echo "Detected books: ${BOOKS_CSV:-none}"
+          echo "practice_build_changed=${PRACTICE_BUILD_CHANGED}, pages_changed=${PAGES_CHANGED}, is_tag=${IS_TAG}"
+
   build-and-release:
-    name: Compile LaTeX Books & Publish Release
+    name: Compile Changed LaTeX Books & Publish Release
+    needs: detect-changes
+    if: needs.detect-changes.outputs.has_books == 'true' || needs.detect-changes.outputs.practice_build_changed == 'true' || needs.detect-changes.outputs.is_tag == 'true'
     runs-on: ubuntu-latest
 
     steps:
@@ -28,6 +167,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install TeX Live (XeLaTeX) & Fonts
+        if: needs.detect-changes.outputs.has_books == 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
@@ -45,69 +185,130 @@ jobs:
           sudo fc-cache -fv
 
       - name: Verify required fonts
+        if: needs.detect-changes.outputs.has_books == 'true'
         run: |
           fc-list | grep -iE "Charis SIL|Noto Sans|Noto Serif CJK|DejaVu Sans Mono" | head -n 40
 
-      - name: Compile all PDF books via publish.ps1
+      - name: Compile changed PDF books via publish.ps1
+        if: needs.detect-changes.outputs.has_books == 'true'
         shell: pwsh
         run: |
-          ./publish.ps1
+          $books = "${{ needs.detect-changes.outputs.books }}".Split(',', [System.StringSplitOptions]::RemoveEmptyEntries)
+          ./publish.ps1 -Only $books
 
       - name: Build interactive practice page
+        if: needs.detect-changes.outputs.practice_build_changed == 'true'
         run: |
           python3 -m pip install --quiet pyyaml
           python3 interactive/build.py
 
-      - name: Stage ASCII-named release assets
+      - name: Stage changed release assets
+        id: stage
+        shell: bash
         run: |
-          mkdir -p release_assets
-          cp "dist/practice/index.html" "release_assets/NCD_Practice.html"
-          cp "dist/00_新概念丹麦语_总目录与语法大纲.pdf" "release_assets/00_NCD_Syllabus.pdf"
-          cp "dist/NCD1_Foerste_Skridt.pdf" "release_assets/NCD1_Foerste_Skridt.pdf"
-          cp "dist/NCD2_Fra_Saetning_til_Tekst.pdf" "release_assets/NCD2_Fra_Saetning_til_Tekst.pdf"
-          cp "dist/NCD2_DU3_Modul2_Modultest_1_4.pdf" "release_assets/NCD2_DU3_Modul2_Modultest_1_4.pdf"
-          cp "dist/NCD3_Hverdag_og_Samfund.pdf" "release_assets/NCD3_Hverdag_og_Samfund.pdf"
-          cp "dist/NCD3_DU3_Modul3_Modultest_1_4.pdf" "release_assets/NCD3_DU3_Modul3_Modultest_1_4.pdf"
-          cp "dist/NCD4_Holdning_og_Debat.pdf" "release_assets/NCD4_Holdning_og_Debat.pdf"
-          cp "dist/NCD4_DU3_Modul4_Modultest_1_4.pdf" "release_assets/NCD4_DU3_Modul4_Modultest_1_4.pdf"
-          cp "dist/NCD5_Tanke_og_Perspektiv.pdf" "release_assets/NCD5_Tanke_og_Perspektiv.pdf"
-          ls -lh release_assets/
+          set -euo pipefail
+          mkdir -p changed_assets
 
-      - name: Upload PDF workflow artifacts
+          declare -A DIST_PDF=(
+            [syllabus]="dist/00_新概念丹麦语_总目录与语法大纲.pdf"
+            [ncd1]="dist/NCD1_Foerste_Skridt.pdf"
+            [ncd2]="dist/NCD2_Fra_Saetning_til_Tekst.pdf"
+            [modul2_tests]="dist/NCD2_DU3_Modul2_Modultest_1_4.pdf"
+            [ncd3]="dist/NCD3_Hverdag_og_Samfund.pdf"
+            [modul3_tests]="dist/NCD3_DU3_Modul3_Modultest_1_4.pdf"
+            [ncd4]="dist/NCD4_Holdning_og_Debat.pdf"
+            [modul4_tests]="dist/NCD4_DU3_Modul4_Modultest_1_4.pdf"
+            [ncd5]="dist/NCD5_Tanke_og_Perspektiv.pdf"
+          )
+          declare -A RELEASE_NAME=(
+            [syllabus]="00_NCD_Syllabus.pdf"
+            [ncd1]="NCD1_Foerste_Skridt.pdf"
+            [ncd2]="NCD2_Fra_Saetning_til_Tekst.pdf"
+            [modul2_tests]="NCD2_DU3_Modul2_Modultest_1_4.pdf"
+            [ncd3]="NCD3_Hverdag_og_Samfund.pdf"
+            [modul3_tests]="NCD3_DU3_Modul3_Modultest_1_4.pdf"
+            [ncd4]="NCD4_Holdning_og_Debat.pdf"
+            [modul4_tests]="NCD4_DU3_Modul4_Modultest_1_4.pdf"
+            [ncd5]="NCD5_Tanke_og_Perspektiv.pdf"
+          )
+
+          BOOKS_CSV="${{ needs.detect-changes.outputs.books }}"
+          if [ -n "$BOOKS_CSV" ]; then
+            IFS=',' read -r -a BUILT_BOOKS <<< "$BOOKS_CSV"
+            for b in "${BUILT_BOOKS[@]}"; do
+              cp "${DIST_PDF[$b]}" "changed_assets/${RELEASE_NAME[$b]}"
+            done
+          fi
+
+          if [ "${{ needs.detect-changes.outputs.practice_build_changed }}" = "true" ]; then
+            cp "dist/practice/index.html" "changed_assets/NCD_Practice.html"
+          fi
+
+          shopt -s nullglob
+          files=(changed_assets/*)
+          if [ "${#files[@]}" -gt 0 ]; then
+            echo "has_changed_assets=true" >> "$GITHUB_OUTPUT"
+            ls -lh changed_assets/
+          else
+            echo "has_changed_assets=false" >> "$GITHUB_OUTPUT"
+            echo "No changed assets staged."
+          fi
+
+      - name: Upload changed workflow artifacts
+        if: steps.stage.outputs.has_changed_assets == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ncd-books-pdf
           path: |
-            release_assets/*.pdf
-            release_assets/*.html
+            changed_assets/*.pdf
+            changed_assets/*.html
           retention-days: 30
 
       - name: Publish or update GitHub Release
         if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
         run: |
           set -euo pipefail
           if [ "${{ github.ref_type }}" = "tag" ]; then
             TAG="${GITHUB_REF_NAME}"
           else
-            TAG="$(gh release view --json tagName -q .tagName 2>/dev/null || echo 'v1.6.0')"
+            TAG="$(gh release view --json tagName -q .tagName 2>/dev/null || echo 'v1.7.0')"
           fi
 
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Updating existing GitHub Release: $TAG"
-            gh release upload "$TAG" release_assets/*.pdf release_assets/*.html --clobber
+            shopt -s nullglob
+            files=(changed_assets/*)
+            if [ "${#files[@]}" -gt 0 ]; then
+              echo "Incrementally updating existing GitHub Release ${TAG} with ${#files[@]} changed asset(s)..."
+              gh release upload "$TAG" "${files[@]}" --clobber
+            else
+              echo "No modified assets to upload to existing GitHub Release ${TAG}."
+            fi
           else
-            echo "Creating new GitHub Release: $TAG"
+            echo "Creating new GitHub Release ${TAG} (staging full release asset set from dist/)..."
+            mkdir -p full_release_assets
+            cp "dist/practice/index.html" "full_release_assets/NCD_Practice.html"
+            cp "dist/00_新概念丹麦语_总目录与语法大纲.pdf" "full_release_assets/00_NCD_Syllabus.pdf"
+            cp "dist/NCD1_Foerste_Skridt.pdf" "full_release_assets/NCD1_Foerste_Skridt.pdf"
+            cp "dist/NCD2_Fra_Saetning_til_Tekst.pdf" "full_release_assets/NCD2_Fra_Saetning_til_Tekst.pdf"
+            cp "dist/NCD2_DU3_Modul2_Modultest_1_4.pdf" "full_release_assets/NCD2_DU3_Modul2_Modultest_1_4.pdf"
+            cp "dist/NCD3_Hverdag_og_Samfund.pdf" "full_release_assets/NCD3_Hverdag_og_Samfund.pdf"
+            cp "dist/NCD3_DU3_Modul3_Modultest_1_4.pdf" "full_release_assets/NCD3_DU3_Modul3_Modultest_1_4.pdf"
+            cp "dist/NCD4_Holdning_og_Debat.pdf" "full_release_assets/NCD4_Holdning_og_Debat.pdf"
+            cp "dist/NCD4_DU3_Modul4_Modultest_1_4.pdf" "full_release_assets/NCD4_DU3_Modul4_Modultest_1_4.pdf"
+            cp "dist/NCD5_Tanke_og_Perspektiv.pdf" "full_release_assets/NCD5_Tanke_og_Perspektiv.pdf"
+
             cat << 'EOF' > release_notes.md
           ## 《新概念丹麦语》（Ny Koncept Dansk）PDF 电子书合集
 
-          由 GitHub Actions (`XeLaTeX`) 自动编译生成，无需配置本地 LaTeX 环境即可直接下载阅读：
+          由 GitHub Actions (`XeLaTeX`) 自动增量编译生成，无需配置本地 LaTeX 环境即可直接下载阅读：
 
           - **00_NCD_Syllabus.pdf** — 《新概念丹麦语 1–5 总目录与螺旋式语法大纲》（104 课全规划 + 30 天 Modul 2 速通路线）
           - **NCD1_Foerste_Skridt.pdf** — 《新概念丹麦语 1 · Første Skridt》（全 6 单元 24 课，对标 NCE 1 / DU3 Modul 1）
           - **NCD2_Fra_Saetning_til_Tekst.pdf** — 《新概念丹麦语 2 · Fra Sætning til Tekst》（全 4 单元 24 课，对标 NCE 2 / DU3 Modul 2）
-          - **NCD2_DU3_Modul2_Modultest_1_4.pdf** — 《新概念丹麦语 2 · DU3 Modul 2 全真模考四套卷》（Modultest 1–4 完整试卷 + 评分卡 + 逐题精析 + A2/A2+ 双档范文与口语逐字稿）
+          - **NCD2_DU3_Modul2_Modultest_1_4.pdf** — 《新概念丹麦语 2 · DU3 Modul 2 专项训练与全真模考四套卷》（分题型专项训练：阅读 Opgave 1–4 各 8 套 + 写作 Skrivning 8 套 + Modultest 1–4 完整试卷、评分卡、逐题精析与 A2/A2+ 双档范文）
           - **NCD3_Hverdag_og_Samfund.pdf** — 《新概念丹麦语 3 · Hverdag og Samfund》（全 4 单元 20 课，对标 NCE 2 后半–NCE 3 前半 / DU3 Modul 3）
           - **NCD3_DU3_Modul3_Modultest_1_4.pdf** — 《新概念丹麦语 3 · DU3 Modul 3 全真模考四套卷》（Modultest 1–4 完整试卷 + 评分卡 + 逐题精析 + B1/B1+ 投诉/推荐/邮件双档范文与口语互动逐字稿）
           - **NCD4_Holdning_og_Debat.pdf** — 《新概念丹麦语 4 · Holdning og Debat》（全 4 单元 20 课，对标 NCE 3 / DU3 Modul 4）
@@ -115,7 +316,7 @@ jobs:
           - **NCD5_Tanke_og_Perspektiv.pdf** — 《新概念丹麦语 5 · Tanke og Perspektiv》（全 4 单元 16 课，对标 NCE 4 / PD3 → Studieprøven，B2→C1）
           - **NCD_Practice.html** — 离线交互练习（下载后双击打开；在线版见 GitHub Pages）
           EOF
-            gh release create "$TAG" release_assets/*.pdf release_assets/*.html \
+            gh release create "$TAG" full_release_assets/*.pdf full_release_assets/*.html \
               --title "Ny Koncept Dansk ($TAG) — 新概念丹麦语 PDF 电子书合集" \
               --notes-file release_notes.md \
               --latest
@@ -123,9 +324,10 @@ jobs:
 
   deploy-practice:
     name: Deploy Interactive Practice to GitHub Pages
+    needs: detect-changes
     # the github-pages environment only accepts deployments from main; tag runs carry
     # the same content that the preceding main push already deployed
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.detect-changes.outputs.pages_changed == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -140,6 +342,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build interactive practice page
+        if: needs.detect-changes.outputs.practice_build_changed == 'true'
         run: |
           python3 -m pip install --quiet pyyaml
           python3 interactive/build.py

@@ -2,7 +2,9 @@
 
 Usage:  python audio/tts.py ncd2/L05 ncd1/L05 [--qa] [--prune]
         python audio/tts.py --all [--qa] [--prune]
+        python audio/tts.py --script X.yaml --out DIR --manifest M.json [--qa-dir DIR] [--qa]
         --prune  delete clips/manifest entries that no script references any more
+                 (default locations only; refused together with --script/--out/--manifest)
 Input:  audio/scripts/<book>/LNN.yaml, audio/cast.yaml (who -> voice)
 Output: dist/practice/audio/<key16>.m4a    one file per segment (content-addressed, committed)
         audio/manifest.json                 {key16: seconds}  -- read by interactive/build.py
@@ -65,13 +67,39 @@ def transcribe(wav: Path) -> str:
     return (r.text or "").strip()
 
 
+def take_opts(argv: list[str], names: tuple[str, ...]) -> tuple[list[str], dict[str, list[str]]]:
+    """Pull `--name VALUE` pairs out of argv; return the remaining args and {name: [values]}."""
+    rest, opts, i = [], {n: [] for n in names}, 0
+    while i < len(argv):
+        if argv[i] in opts and i + 1 < len(argv):
+            opts[argv[i]].append(argv[i + 1])
+            i += 2
+        else:
+            rest.append(argv[i])
+            i += 1
+    return rest, opts
+
+
 def main(argv: list[str]) -> int:
+    # --script/--out/--manifest/--qa-dir render a script kept elsewhere (e.g. the private review/ submodule)
+    # without touching dist/practice/audio or audio/manifest.json.
+    argv, opts = take_opts(argv, ("--script", "--out", "--manifest", "--qa-dir"))
+    out = Path(opts["--out"][-1]) if opts["--out"] else OUT
+    manifest_path = Path(opts["--manifest"][-1]) if opts["--manifest"] else MANIFEST
+    qa_dir = Path(opts["--qa-dir"][-1]) if opts["--qa-dir"] else QA_DIR
+    if "--prune" in argv and (opts["--out"] or opts["--manifest"] or opts["--script"]):
+        print("--prune only works on audio/scripts/ with the default --out/--manifest", file=sys.stderr)
+        return 2
+    if opts["--script"] and not (opts["--out"] and opts["--manifest"]):   # never mix outside scripts into dist/
+        print("--script needs --out and --manifest", file=sys.stderr)
+        return 2
     qa = "--qa" in argv
     if "--all" in argv:
         scripts = sorted((AUDIO / "scripts").glob("*/L*.yaml"))
     else:
         scripts = [AUDIO / "scripts" / f"{a}.yaml" for a in argv if not a.startswith("-")]
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
+    scripts += [Path(s) for s in opts["--script"]]
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
 
     for path in scripts:
         lesson = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -82,7 +110,7 @@ def main(argv: list[str]) -> int:
             seg, text, voice, model, key = job
             try:
                 wav = synth(text, voice, model)
-                encode(wav, OUT / f"{key}.m4a")
+                encode(wav, out / f"{key}.m4a")
                 return seg, text, voice, key, wav, None
             except Exception as e:
                 return seg, text, voice, key, None, f"{type(e).__name__}: {str(e)[:200]}"
@@ -109,8 +137,8 @@ def main(argv: list[str]) -> int:
                 return {"id": seg["id"], "voice": voice, "say": text, "heard": heard, "ratio": round(ratio, 3)}
             with ThreadPoolExecutor(max_workers=WORKERS) as pool:
                 report = list(pool.map(check, [r for r in results if r[4]]))
-            QA_DIR.mkdir(parents=True, exist_ok=True)
-            (QA_DIR / f"{path.parent.name}-{path.stem}.json").write_text(
+            qa_dir.mkdir(parents=True, exist_ok=True)
+            (qa_dir / f"{path.parent.name}-{path.stem}.json").write_text(
                 json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
             flagged = [x for x in report if x["ratio"] < QA_THRESHOLD]
             print(f"    QA: {len(report) - len(flagged)}/{len(report)} ok (>= {QA_THRESHOLD})")
@@ -128,7 +156,8 @@ def main(argv: list[str]) -> int:
             f.unlink()
         print(f"  pruned {len(stale)} manifest entries, {len(files)} clip files")
 
-    MANIFEST.write_text(json.dumps(dict(sorted(manifest.items())), indent=0), encoding="utf-8")
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(json.dumps(dict(sorted(manifest.items())), indent=0), encoding="utf-8")
     return 0
 
 

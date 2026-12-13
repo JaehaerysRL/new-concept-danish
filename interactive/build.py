@@ -50,6 +50,11 @@ def text_sections(lesson: dict, manifest: dict) -> tuple[list[dict], dict]:
     path = SCRIPTS_DIR / lesson["book"] / f"L{int(lesson['lesson']):02d}.yaml"
     if not path.exists():
         return [], {}
+    return script_sections(path, manifest)
+
+
+def script_sections(path: Path, manifest: dict) -> tuple[list[dict], dict]:
+    """Read-aloud script at `path` -> 'text' sections plus {speak_key: clip}. Also used by review/ (private)."""
     from common import segment_audio  # audio/common.py (needs audio/cast.yaml)
 
     script = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -118,6 +123,17 @@ def validate(lesson: dict, path: Path) -> list[str]:
     return errors
 
 
+def render_html(lessons: list[dict], replace: dict[str, str] | None = None) -> str:
+    """Fill template.html with the lessons; `replace` applies extra literal substitutions (title, book names …)."""
+    payload = json.dumps(lessons, ensure_ascii=False).replace("</", "<\\/")
+    html = TEMPLATE.read_text(encoding="utf-8")
+    for old, new in (replace or {}).items():
+        if old not in html:
+            raise ValueError(f"template has no {old!r}")
+        html = html.replace(old, new)
+    return html.replace("/*__NCD_DATA__*/[]", payload)
+
+
 def main() -> int:
     files = sorted(DATA_DIR.glob("*/L*.yaml"))
     if not files:
@@ -142,11 +158,8 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    payload = json.dumps(lessons, ensure_ascii=False).replace("</", "<\\/")
-    html = TEMPLATE.read_text(encoding="utf-8").replace("/*__NCD_DATA__*/[]", payload)
-
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OUT_FILE.write_text(html, encoding="utf-8")
+    OUT_FILE.write_text(render_html(lessons), encoding="utf-8")
 
     for lesson in lessons:
         counts = []

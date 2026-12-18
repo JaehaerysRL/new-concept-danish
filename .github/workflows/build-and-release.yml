@@ -47,13 +47,14 @@ jobs:
           set -euo pipefail
           git config core.quotepath false
 
-          ALL_BOOKS=(syllabus ncd1 ncd2 modul2_tests ncd3 modul3_tests ncd4 modul4_tests ncd5)
+          ALL_BOOKS=(syllabus ncd1 ncd2 modul2_tests ncd3 ncd3_workbook modul3_tests ncd4 modul4_tests ncd5)
           declare -A DIST_PDF=(
             [syllabus]="dist/00_新概念丹麦语_总目录与语法大纲.pdf"
             [ncd1]="dist/NCD1_Foerste_Skridt.pdf"
             [ncd2]="dist/NCD2_Fra_Saetning_til_Tekst.pdf"
             [modul2_tests]="dist/NCD2_DU3_Modul2_Modultest_1_4.pdf"
             [ncd3]="dist/NCD3_Hverdag_og_Samfund.pdf"
+            [ncd3_workbook]="dist/NCD3_Modul3_Ovebog.pdf"
             [modul3_tests]="dist/NCD3_DU3_Modul3_Modultest_1_4.pdf"
             [ncd4]="dist/NCD4_Holdning_og_Debat.pdf"
             [modul4_tests]="dist/NCD4_DU3_Modul4_Modultest_1_4.pdf"
@@ -215,6 +216,7 @@ jobs:
             [ncd2]="dist/NCD2_Fra_Saetning_til_Tekst.pdf"
             [modul2_tests]="dist/NCD2_DU3_Modul2_Modultest_1_4.pdf"
             [ncd3]="dist/NCD3_Hverdag_og_Samfund.pdf"
+            [ncd3_workbook]="dist/NCD3_Modul3_Ovebog.pdf"
             [modul3_tests]="dist/NCD3_DU3_Modul3_Modultest_1_4.pdf"
             [ncd4]="dist/NCD4_Holdning_og_Debat.pdf"
             [modul4_tests]="dist/NCD4_DU3_Modul4_Modultest_1_4.pdf"
@@ -226,6 +228,7 @@ jobs:
             [ncd2]="NCD2_Fra_Saetning_til_Tekst.pdf"
             [modul2_tests]="NCD2_DU3_Modul2_Modultest_1_4.pdf"
             [ncd3]="NCD3_Hverdag_og_Samfund.pdf"
+            [ncd3_workbook]="NCD3_Modul3_Ovebog.pdf"
             [modul3_tests]="NCD3_DU3_Modul3_Modultest_1_4.pdf"
             [ncd4]="NCD4_Holdning_og_Debat.pdf"
             [modul4_tests]="NCD4_DU3_Modul4_Modultest_1_4.pdf"
@@ -295,6 +298,7 @@ jobs:
             cp "dist/NCD2_Fra_Saetning_til_Tekst.pdf" "full_release_assets/NCD2_Fra_Saetning_til_Tekst.pdf"
             cp "dist/NCD2_DU3_Modul2_Modultest_1_4.pdf" "full_release_assets/NCD2_DU3_Modul2_Modultest_1_4.pdf"
             cp "dist/NCD3_Hverdag_og_Samfund.pdf" "full_release_assets/NCD3_Hverdag_og_Samfund.pdf"
+            cp "dist/NCD3_Modul3_Ovebog.pdf" "full_release_assets/NCD3_Modul3_Ovebog.pdf"
             cp "dist/NCD3_DU3_Modul3_Modultest_1_4.pdf" "full_release_assets/NCD3_DU3_Modul3_Modultest_1_4.pdf"
             cp "dist/NCD4_Holdning_og_Debat.pdf" "full_release_assets/NCD4_Holdning_og_Debat.pdf"
             cp "dist/NCD4_DU3_Modul4_Modultest_1_4.pdf" "full_release_assets/NCD4_DU3_Modul4_Modultest_1_4.pdf"
@@ -310,6 +314,7 @@ jobs:
           - **NCD2_Fra_Saetning_til_Tekst.pdf** — 《新概念丹麦语 2 · Fra Sætning til Tekst》（全 4 单元 24 课，对标 NCE 2 / DU3 Modul 2）
           - **NCD2_DU3_Modul2_Modultest_1_4.pdf** — 《新概念丹麦语 2 · DU3 Modul 2 专项训练与全真模考四套卷》（分题型专项训练：阅读 Opgave 1–4 各 8 套 + 写作 Skrivning 8 套 + Modultest 1–4 完整试卷、评分卡、逐题精析与 A2/A2+ 双档范文）
           - **NCD3_Hverdag_og_Samfund.pdf** — 《新概念丹麦语 3 · Hverdag og Samfund》（全 4 单元 20 课，对标 NCE 2 后半–NCE 3 前半 / DU3 Modul 3）
+          - **NCD3_Modul3_Ovebog.pdf** — 《新概念丹麦语 3 · 伴学专项练习册》（全本完稿：Part I 语法技能树 G01–G12 + Part II 分主题独立伴学 T01–T10 + Part III 分题型专项 38 套与收官衔接 M1–M8）
           - **NCD3_DU3_Modul3_Modultest_1_4.pdf** — 《新概念丹麦语 3 · DU3 Modul 3 全真模考四套卷》（Modultest 1–4 完整试卷 + 评分卡 + 逐题精析 + B1/B1+ 投诉/推荐/邮件双档范文与口语互动逐字稿）
           - **NCD4_Holdning_og_Debat.pdf** — 《新概念丹麦语 4 · Holdning og Debat》（全 4 单元 20 课，对标 NCE 3 / DU3 Modul 4）
           - **NCD4_DU3_Modul4_Modultest_1_4.pdf** — 《新概念丹麦语 4 · DU3 Modul 4 全真模考四套卷》（Modultest 1–4 完整试卷 + 29 分评分卡 + 逐题精析 + B1+/B2- 邮件/辩论帖双档范文与口语利弊/辩论逐字稿）

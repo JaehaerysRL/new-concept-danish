@@ -22,6 +22,7 @@
 | **NCD 2 · 进阶篇**<br>*Fra Sætning til Tekst* | DU3 Modul 2<br>(A2) | 全 4 单元 24 课：从句语序、完成时 vs 过去时、核心连词、70+ 词邮件写作与阅读题型训练 | 181 页 | [下载 `NCD2_Fra_Saetning_til_Tekst.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD2_Fra_Saetning_til_Tekst.pdf) | [`dist/` 版](./dist/NCD2_Fra_Saetning_til_Tekst.pdf) |
 | **DU3 Modul 2 专项训练与全真模考**<br>*Færdighedstræning & 4 Modultests* | SIRI / Modultest<br>2024–2025 (A2) | **Del I 分题型做法精讲与专项**（每题型先给做法技巧全攻略，再练阅读 `Opgave 1–4` 各 8 套 + 写作 `Skrivning` 8 套）+ **Del II `Modultest 1–4`** 完整试卷、评分卡、逐题精析与 A2/A2+ 双档范文 | 162 页 | [下载 `NCD2_DU3_Modul2_Modultest_1_4.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD2_DU3_Modul2_Modultest_1_4.pdf) | [`dist/` 版](./dist/NCD2_DU3_Modul2_Modultest_1_4.pdf) |
 | **NCD 3 · 社会篇**<br>*Hverdag og Samfund* | DU3 Modul 3<br>(B1) | 全 4 单元 20 课：`-s`/`blive` 被动、介词 + 形式宾语 `det` + 从句、无 `hvis` 条件倒装、投诉/推荐信与长语篇 | 152 页 | [下载 `NCD3_Hverdag_og_Samfund.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD3_Hverdag_og_Samfund.pdf) | [`dist/` 版](./dist/NCD3_Hverdag_og_Samfund.pdf) |
+| **NCD 3 · 伴学专项练习册**<br>*Øvebog til Modul 3* | DU3 Modul 3<br>(B1) | **全三编完稿**：Part I 语法技能树（G01–G12，覆盖《Så kan du lære det》22 个语法点与 NCD 3 六大支柱）+ Part II 分主题独立伴学（T01–T10，顺序解耦适配循环班）+ Part III 分题型专项（阅读/写作/口语共 44 题组）与收官过渡指南（M1–M8） | 173 页 | [下载 `NCD3_Modul3_Ovebog.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD3_Modul3_Ovebog.pdf) | [`dist/` 版](./dist/NCD3_Modul3_Ovebog.pdf) |
 | **DU3 Modul 3 全真模考四套卷**<br>*4 Komplette Modultests til Modul 3* | SIRI / Modultest<br>2025–2026 (B1) | `Modultest 1–4` 完整试卷（50 min/24 分制阅读五题型 + 投诉/推荐与 90+ 词邮件 + Mindmap/四图互动）+ 双档 B1/B1+ 范文 | 94 页 | [下载 `NCD3_DU3_Modul3_Modultest_1_4.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD3_DU3_Modul3_Modultest_1_4.pdf) | [`dist/` 版](./dist/NCD3_DU3_Modul3_Modultest_1_4.pdf) |
 | **NCD 4 · 思辨篇**<br>*Holdning og Debat* | DU3 Modul 4<br>(B1+ → B2-) | 全 4 单元 20 课：情态小品词、口语转书面、让步反驳、因果条件长句与 `Debatindlæg` 观点辩论写作 | 172 页 | [下载 `NCD4_Holdning_og_Debat.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD4_Holdning_og_Debat.pdf) | [`dist/` 版](./dist/NCD4_Holdning_og_Debat.pdf) |
 | **DU3 Modul 4 全真模考四套卷**<br>*4 Komplette Modultests til Modul 4* | SIRI / Modultest<br>2026 (B1+ → B2-) | `Modultest 1–4` 完整试卷（50 min/29 分制阅读四部分 8+5+10+6 + 125+ 词回信 & 100+ 词 `Blogindlæg` + `Emneopgave` & `Individuel → Paropgave`）+ B1+/B2- 双档范文 | 109 页 | [下载 `NCD4_DU3_Modul4_Modultest_1_4.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD4_DU3_Modul4_Modultest_1_4.pdf) | [`dist/` 版](./dist/NCD4_DU3_Modul4_Modultest_1_4.pdf) |
@@ -42,6 +43,7 @@
 | **NCD 2** | *Fra Sætning til Tekst*（进阶篇） | NCE 2 前半 | Modul 2 (`A2`) | 4 单元 · 24 课 | ✅ 已完成 |
 | **M2 模考卷** | *DU3 Modul 2 专项训练与全真模考* | 专项突破 + 剑桥雅思套卷 | Modultest.dk (2024/2025) | 40 套专项 + 4 套全真卷 | ✅ 已完成 |
 | **NCD 3** | *Hverdag og Samfund*（社会篇） | NCE 2 后半 → NCE 3 前半 | Modul 3 (`B1`) | 4 单元 · 20 课 | ✅ 已完成 |
+| **M3 练习册** | *Øvebog til Modul 3*（伴学专项练习册） | 语法专项 + 分主题伴学 + 分题型专项 | DU3 Modul 3 (`B1`) | 22 单元 + 44 题组专项 + M8 过渡指南 | ✅ 已完成 |
 | **M3 模考卷** | *DU3 Modul 3 全真模考四套卷* | 剑桥雅思真题集体例 | Modultest.dk (2025/2026) | 4 套零重复真题卷 | ✅ 已完成 |
 | **NCD 4** | *Holdning og Debat*（思辨篇） | NCE 3 | Modul 4 (`B1+ → B2-`) | 4 单元 · 20 课 | ✅ 已完成 |
 | **M4 模考卷** | *DU3 Modul 4 全真模考四套卷* | 剑桥雅思真题集体例 | Modultest.dk (2026) | 4 套零重复真题卷 | ✅ 已完成 |
@@ -83,6 +85,10 @@ new-concept-danish/
 ├── ncd3/
 │   ├── NCD3_Book.tex                  # 第三册主入口（Hverdag og Samfund，对标 Modul 3）
 │   └── lessons/L01.tex ... L20.tex    # 单课独立模块
+├── ncd3_workbook/
+│   ├── NCD3_Workbook.tex              # DU3 Modul 3 伴学专项练习册主入口
+│   ├── lessons/L01.tex ... L22.tex    # Part I 语法技能树 G01–G12 + Part II 分主题伴学 T01–T10
+│   └── drills/M1_Opgave1.tex ... M8_Summary.tex # Part III 分题型专项与收官衔接
 ├── modul3_tests/
 │   ├── NCD3_Modultest_Book.tex        # DU3 Modul 3 全真模考四套卷主入口
 │   └── tests/Test01.tex ... Test04.tex# 4 套全真模考试卷（阅读/写作/口语/详解）
@@ -153,9 +159,9 @@ cd new-concept-danish
 .\publish.ps1                          # Windows PowerShell
 # pwsh ./publish.ps1                   # macOS / Linux PowerShell
 
-# 指定只编译某些分册，或强制全量重编 9 册
+# 指定只编译某些分册，或强制全量重编 10 册
 .\publish.ps1 -Only modul2_tests       # 仅编译 DU3 Modul 2 模考卷
-.\publish.ps1 -Force                   # 强制全量重编全部 9 册 PDF
+.\publish.ps1 -Force                   # 强制全量重编全部 10 册 PDF
 ```
 
 > [!NOTE]

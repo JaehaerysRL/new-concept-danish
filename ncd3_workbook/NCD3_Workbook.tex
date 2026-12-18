@@ -1,0 +1,300 @@
+\documentclass[11pt, a4paper]{ctexart}
+\usepackage{../common/ncd-style}
+\usepackage{needspace}
+
+% =====================================================================
+% Local Pagination, Part Banner & Drill Macros
+% (kept local so common/ncd-style.sty stays untouched)
+% =====================================================================
+\setlength{\LTpre}{2pt}
+\setlength{\LTpost}{2pt}
+
+\renewcommand{\ncdsubsec}[1]{%
+  \par\Needspace{7\baselineskip}%
+  \vspace{0.45em}%
+  \phantomsection
+  \addcontentsline{toc}{subsection}{#1}%
+  \subsection*{#1}%
+}
+
+\makeatletter
+\newcommand{\ncdpartbanner}[4]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{part}{Part #1: #3}%
+  \markboth{Part #1: #2}{Part #1: #2}%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=NCDBgRed,
+    colframe=NCDRed,
+    boxrule=0.9pt,
+    arc=3pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    borderline west={4pt}{0pt}{NCDRed}
+  ]
+    {\small\bfseries\color{NCDRed} PART #1} \quad {\large\bfseries\color{NCDNavy} #2}\\[2pt]
+    {\normalsize\bfseries\color{NCDTeal} #3}\\[3pt]
+    {\small\color{NCDGray} #4}
+  \end{tcolorbox}
+  \global\@afterunittrue
+}
+
+\newcommand{\ncddrillchapter}[5]{%
+  \if@afterunit
+    \global\@afterunitfalse
+    \vspace{0.3em}
+  \else
+    \clearpage
+  \fi
+  \phantomsection
+  \addcontentsline{toc}{section}{#1: #2（#3）}%
+  \markboth{#1: #2}{#1: #2}%
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=NCDBgBlue,
+    colframe=NCDNavy,
+    boxrule=1pt,
+    arc=3pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    borderline north={3pt}{0pt}{NCDRed}
+  ]
+    {\LARGE\bfseries\color{NCDNavy} #1:\ #2}\\[3pt]
+    {\large\bfseries\color{NCDGray} #3}\\[5pt]
+    \rule{\linewidth}{0.4pt}\\[4pt]
+    \small
+    \textbf{\color{NCDRed}[题型规格与达标线]}\ #4\\[2pt]
+    \textbf{\color{NCDTeal}[高频解题策略]}\ #5
+  \end{tcolorbox}
+  \vspace{0.25em}
+}
+
+\newcommand{\ncddrillset}[4]{%
+  \par\Needspace{11\baselineskip}%
+  \phantomsection
+  \addcontentsline{toc}{subsection}{#1 · #2: #3（#4）}%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=NCDBgBlue,
+    colframe=NCDNavy,
+    colbacktitle=NCDNavy,
+    coltitle=white,
+    boxrule=0.8pt,
+    arc=2.5pt,
+    left=9pt, right=9pt, top=3pt, bottom=3pt,
+    toptitle=2.5pt, bottomtitle=2.5pt,
+    before skip=0.45em,
+    after skip=0.25em,
+    borderline north={2pt}{0pt}{NCDRed},
+    title={\badge{NCDRed}{#1 · #2}\ \ \textbf{#3}}
+  ]
+    {\small\bfseries\color{NCDNavy}本套主题：}{\small\color{NCDGray}#4}
+  \end{tcolorbox}
+}
+\makeatother
+
+\hypersetup{
+  pdftitle={新概念丹麦语 3 · 伴学专项练习册},
+  pdfauthor={Jaehaerys},
+  pdfsubject={Ny Koncept Dansk 3 · Øvebog & Færdighedstræning til DU3 Modul 3}
+}
+
+\begin{document}
+
+% =====================================================================
+% Book Cover Page
+% =====================================================================
+\begin{titlepage}
+  \centering
+  \vspace*{2.0cm}
+  {\color{NCDRed}\rule{\linewidth}{2.5pt}}\\[1.0cm]
+  {\fontsize{30}{36}\selectfont\bfseries\color{NCDNavy} 新概念丹麦语 3 · 伴学专项练习册}\\[0.5cm]
+  {\LARGE\itshape\color{NCDTeal} Ny Koncept Dansk 3 · Øvebog \& Færdighedstræning til Modul 3}\\[0.8cm]
+  {\large\bfseries\color{NCDGray} Part I 语法技能树（G01--G12） \quad|\quad Part II 分主题伴学（T01--T10） \quad|\quad Part III 分题型专项与衔接（M1--M8）}\\[1.0cm]
+  {\color{NCDRed}\rule{\linewidth}{2.5pt}}\\[1.6cm]
+
+  \begin{tcolorbox}[
+    colback=NCDBgBlue,
+    colframe=NCDNavy,
+    width=0.92\linewidth,
+    arc=4pt,
+    boxrule=0.8pt,
+    left=14pt, right=14pt, top=12pt, bottom=12pt
+  ]
+    \textbf{\color{NCDNavy}本册使用定位：}专为 \textbf{DU3 Modul 3 (B1)} 打造的实战刷题型伴学教辅，作为《新概念丹麦语 3》（NCD 3）、《Så kan du lære det》课堂教材与考前复习手册/全真模考卷之间的\textbf{练功桥梁}。全书采用模块化编排，按个人熟练度与课堂节奏自由推进，不绑定固定进度表。\\[5pt]
+    \textbf{\color{NCDRed}Part I · B1 语法与句法专项技能树（G01--G12）}：完整覆盖《Så kan du lære det》书末全部 \textbf{22 个语法点}与 NCD 3 \textbf{六大 B1 语法支柱}，每单元采用固定四步阶梯操练（语境填空 $\rightarrow$ 句型变换 $\rightarrow$ 中译丹 $\rightarrow$ 高频病句纠错），夯实自动化语感。\\[4pt]
+    \textbf{\color{NCDTeal}Part II · 分主题独立伴学模块（T01--T10）}：对标《Så kan du lære det》十章主题域，单元间\textbf{完全独立、零前后依赖}，适配循环班按随堂主题自由切入或按考场高频度优先自刷。\\[4pt]
+    \textbf{\color{NCDGold}Part III · Modul 3 分题型专项与收官衔接（M1--M8）}：补齐阅读 Opg 1--4、写作投诉/推荐/回信与口语四图互动专项（与四套模考卷零主题重复），末章 M8 附达标自检表并精准衔接复习手册与四套全真模考卷。
+  \end{tcolorbox}
+
+  \vfill
+  {\large\color{NCDGray} 全书完稿版：Part I（12 单元）+ Part II（10 单元）+ Part III（38 套分题型专项 + 收官过渡指南）}
+\end{titlepage}
+
+% Table of Contents
+\tableofcontents
+\clearpage
+
+% =====================================================================
+% Book Architecture & Full Navigation
+% =====================================================================
+\phantomsection
+\addcontentsline{toc}{section}{全书结构、练习体例与三大编总览}
+\markboth{全书结构与总览}{全书结构与总览}
+\section*{全书结构、练习体例与三大编总览}
+
+\begin{tipbox}{三编模块化架构（按熟练度推进，与课堂/主教材互补）}
+\small
+\renewcommand{\arraystretch}{1.24}
+\begin{xltabular}{\linewidth}{@{} >{\leavevmode\bfseries\color{NCDNavy}\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{1.8cm} @{}}
+\toprule
+\textbf{分编} & \textbf{核心定位} & \textbf{覆盖范围与推进方式} & \textbf{状态} \\
+\midrule
+Part I & B1 语法与句法专项技能树\newline （G01--G12，共 12 单元） & 融合《Så kan du lære det》书末 22 个语法点与 NCD 3 六大支柱；适合开课前系统打底或按薄弱项单点爆破 & \textbf{\color{NCDTeal}已完稿} \\
+Part II & 分主题独立伴学模块\newline （T01--T10，共 10 单元） & 对标教材 Kap. 1--10 十大主题域，单元间零前后依赖，适配循环班按随堂主题自由跳读 & \textbf{\color{NCDTeal}已完稿} \\
+Part III & Modul 3 分题型专项与收官总结\newline （M1--M8） & 补齐阅读 Opg 1--4（24 套/组）、写作（10 套）、口语（4 套）专项，末章 M8 附达标自检并衔接复习手册与模考四套卷 & \textbf{\color{NCDTeal}已完稿} \\
+\bottomrule
+\end{xltabular}
+\end{tipbox}
+
+\begin{grammatikbox}{固定练习槽位说明（全书严格统一体例）}
+\small
+\begin{itemize}
+  \item \textbf{Part I \& II 单元统一槽位}：词块与辨析表（\textit{Gloser}）$\rightarrow$ 练习 A（10 题语境填空）$\rightarrow$ 练习 B（6 题句型变换/升级）$\rightarrow$ 练习 C（6 题中译丹）$\rightarrow$ 练习 D（6 题病句纠错）$\rightarrow$ 练习 E（Part II 专有，3 题主题微产出）。
+  \item \textbf{Part III 专项统一线性体例}：每套题以固定横幅 \texttt{Opg1/Opg2/Opg3/Opg4/Skriv1/Skriv2/Mundt2} 分区，材料与题干线性排布，答案与逐题解析统一集中于各章末尾，方便无剧透自测与结构化提取。
+\end{itemize}
+\end{grammatikbox}
+
+\paragraph*{Part I 语法技能树全景导航（G01--G12）}
+
+{\small
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{@{} >{\centering\bfseries\color{NCDNavy}\arraybackslash}p{1.05cm} >{\raggedright\arraybackslash}p{3.95cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.5cm} @{}}
+\toprule
+\textbf{编号} & \textbf{单元名称} & \textbf{对标教材 \textit{Grammatikken}} & \textbf{对标 NCD 3 与 Modul 3 考点} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{编号} & \textbf{单元名称（续）} & \textbf{对标教材 \textit{Grammatikken}} & \textbf{对标 NCD 3 与 Modul 3 考点} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+G01 & 语序与倒装强化 & \textit{Inversion} & 主句 V2、从句副词前置、无 \textit{hvis} 条件倒装 \\
+G02 & 名词、形容词与复合词 & \textit{Substantivernes former, Adjektiver} & 分词作定语、形容词名词化、\textit{fuge-s/e} 复合词 \\
+G03 & 动词时态与不规则分词 & \textit{Verbernes tider} & 完成时 \textit{har/er} vs 过去时、过去完成时、高频分词 \\
+G04 & 情态动词与反身动词 & \textit{Modalverber, Refleksive verber} & 情态推测与传闻、高频反身动词与礼貌过去时 \\
+G05 & 被动语态与 \textit{-s} 相互动词 & \textit{Passiv, at møde og at mødes} & \textit{-s} 被动 vs \textit{blive} 被动 vs 状态被动、\textit{der} 无人称与相互义 \\
+G06 & 介词、\textit{det} 从句与方位副词 & \textit{Retnings- og stedsadverbier} & 介词 + (\textit{det}) + 从句、固定介词、书面复合介词 \\
+G07 & 反身物主与不定代词 & \textit{sin/sit/sine og ens, nogen/noget/nogle} & \textit{man $\rightarrow$ ens}、跨从句反身判定、\textit{ingen/ikke nogen} \\
+G08 & 关系从句与间接疑问句 & \textit{som og der, hvem/hvad/hvilken (...) der} & 间接疑问句主语必加 \textit{der}、后置介词、\textit{, hvilket} \\
+G09 & 从属连词、让步与因果 & \textit{når/da, hvis/om, selvom/alligevel} & \textit{på trods af}、\textit{skyldes}、\textit{hvorimod/derimod}、\textit{jo... desto...} \\
+G10 & \textit{så}、语气词 \textit{jo/da} 与分裂句 & \textit{Så, Jo og da} & \textit{så} 四义辨析、对话气泡语气词、分裂强调句 \\
+G11 & 高频易混词与数量表达 & \textit{mange/meget/få/lidt, synes/tro/mene/tænke, mennesker/folk/personer, både/hverken/begge} & 口语四图观点表达、精准选词与群体比例 \\
+G12 & 语域、转述与综合纠错 & 全语法综合复核 & 正式称呼 \textit{I/jer/jeres}、同义改写与高频病句总检 \\
+\end{longtable}
+}
+
+\paragraph*{Part II 分主题独立伴学导航（T01--T10，顺序解耦，适配循环班）}
+
+{\small
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{@{} >{\centering\bfseries\color{NCDNavy}\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{5.2cm} @{}}
+\toprule
+\textbf{编号} & \textbf{主题（对标教材章序）} & \textbf{联动 Part I} & \textbf{考试关联} & \textbf{核心场景与避坑提示} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{编号} & \textbf{主题（续）} & \textbf{联动 Part I} & \textbf{考试关联} & \textbf{核心场景与避坑提示} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+T01 & 难忘的经历（Kap. 1） & G02, G03, G09 & \textbf{\color{NCDRed}核心必刷} & 过去叙事弧线、感受形容词、私人邮件 \\
+T02 & 礼貌与社交礼仪（Kap. 2） & G01, G10, G12 & 高频支撑 & \textit{tak} 系列、礼貌请求与对话气泡语气 \\
+T03 & 丹麦家庭与分工（Kap. 3） & G07, G09, G11 & \textbf{\color{NCDRed}核心必刷} & 家庭形态与家务分工（\textit{Min familie} 禁作 M3 Mindmap） \\
+T04 & 在丹麦工作与求职（Kap. 4） & G04, G05, G06 & \textbf{\color{NCDRed}核心必刷} & 职场文化、入职/解雇与 \textit{jobansøgning} 表达 \\
+T05 & 身体、健康与运动（Kap. 5） & G03, G04, G11 & \textbf{\color{NCDRed}核心必刷} & 运动习惯、看病描述疼痛与健康论证 \\
+T06 & 居住环境、城市与抱怨（Kap. 6） & G06, G08, G12 & 高频转化 & 住房/方位/不满表达转投诉信（\textit{Min bolig} 禁作 Mindmap） \\
+T07 & 饮食习惯与流程说明（Kap. 7） & G02, G05, G11 & 中频拓展 & 饮食习惯数据、\textit{hygge} 与食谱流程被动 \\
+T08 & 业余爱好、志愿与社团（Kap. 8） & G04, G05, G08 & \textbf{\color{NCDRed}核心必刷} & 社团生活、志愿活动（食物浪费/弱势群体） \\
+T09 & 故事、文本类型与媒体（Kap. 9） & G03, G08, G10 & 语篇提分 & 书影评价、\textit{teksttyper} 语体识别与故事复述 \\
+T10 & 儿童、青少年与数字社交（Kap. 10） & G07, G09, G11 & \textbf{\color{NCDRed}核心必刷} & 育儿教育、童年回忆与数字时代社交习惯 \\
+\end{longtable}
+}
+
+\paragraph*{Part III 分题型专项与收官衔接导航（M1--M8，与四套模考卷零重复）}
+
+{\small
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{@{} >{\centering\bfseries\color{NCDNavy}\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{6.9cm} @{}}
+\toprule
+\textbf{编号} & \textbf{专项模块} & \textbf{题量规格} & \textbf{训练焦点与主题覆盖} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{编号} & \textbf{专项模块（续）} & \textbf{题量规格} & \textbf{训练焦点与主题覆盖} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+M1 & 阅读 Opgave 1 专项 & 6 套 $\times$ 6 空 & 13 选 6 语法完形：修复咖啡馆 / 木工夜校 / 冬泳 / 语言咖啡馆 / 共享单车 / 二手书店 \\
+M2 & 阅读 Opgave 2A/2B 专项 & 6 组（12 段） & 聊天对话气泡补全：换班 / 拼车 / 购票 / 还笔记 / 大扫除 / 健身 / 喂猫 / 早餐 / 口语 / 改期 / 订座 / 晚点 \\
+M3 & 阅读 Opgave 3 专项 & 6 套 $\times$ 5 段 & 段内四选一补句：小菜园 / 无车月 / 旧衣交换 / 半马 / 翻新厨房 / 夜间进阶班 \\
+M4 & 阅读 Opgave 4 专项 & 6 套 $\times$ 7 题 & 三人自述匹配：学丹麦语 / 二手共享 / 丹麦冬天 / 饮食午餐 / 合租体验 / 阅读与播客 \\
+M5 & 写作 Opgave 1 专项 & 6 套（3 投诉 + 3 推荐） & 4 要点骨架热身 + B1 范文：网购 / 物业 / 培训中心投诉；咖啡馆 / 牙科 / 搬家推荐 \\
+M6 & 写作 Opgave 2 专项 & 4 套（90+ 词） & 4 问审题热身 + B1 回信：爱好社团 / 健康运动 / 租房街区 / 数字习惯 \\
+M7 & 口语 Opgave 2 专项 & 4 套（四图互动） & 四图偏好论证与 Del 2 追问：日常饮食 / 学语言 / 住房邻里 / 文化娱乐 \\
+M8 & 收官总结与过渡导航 & 自检 + 索引表 & 全书达标门槛自检 $\rightarrow$ 精准回溯复习手册（\textit{review/modul3}）$\rightarrow$ 启动四套全真模考 \\
+\end{longtable}
+}
+
+% =====================================================================
+% PART I: B1 GRAMMAR & SYNTAX SKILL TREE (G01-G12)
+% =====================================================================
+\ncdpartbanner{I}{Grammatik og sætningsbygning}{B1 语法与句法专项技能树（G01--G12）}{本编按语法维度系统拆解 DU3 Modul 3 的全部核心难点与高频陷阱，完整覆盖《Så kan du lære det》22 个语法点与 NCD 3 六大语法支柱。建议先通刷或按自测薄弱点逐项击破，把关键句法练成条件反射。}
+
+\input{lessons/L01.tex}
+\input{lessons/L02.tex}
+\input{lessons/L03.tex}
+\input{lessons/L04.tex}
+\input{lessons/L05.tex}
+\input{lessons/L06.tex}
+\input{lessons/L07.tex}
+\input{lessons/L08.tex}
+\input{lessons/L09.tex}
+\input{lessons/L10.tex}
+\input{lessons/L11.tex}
+\input{lessons/L12.tex}
+
+% =====================================================================
+% PART II: ORDER-INDEPENDENT THEMATIC MODULES (T01-T10)
+% =====================================================================
+\ncdpartbanner{II}{Tematisk træning (uafhængige moduler)}{分主题独立伴学模块（T01--T10）}{本编对标《Så kan du lære det》十章主题域，但每个单元完全自洽、无前后章依赖，专为循环班随时插班与自主挑刷高频考点设计。每单元固定包含 A2 $\rightarrow$ B1 升级表达、词块同义表与五槽阶梯操练（A 填空 / B 升级 / C 中译丹 / D 纠错 / E 主题微产出）。}
+
+\input{lessons/L13.tex}
+\input{lessons/L14.tex}
+\input{lessons/L15.tex}
+\input{lessons/L16.tex}
+\input{lessons/L17.tex}
+\input{lessons/L18.tex}
+\input{lessons/L19.tex}
+\input{lessons/L20.tex}
+\input{lessons/L21.tex}
+\input{lessons/L22.tex}
+
+% =====================================================================
+% PART III: BY-TYPE MODUL 3 EXAM DRILLS & TRANSITION SUMMARY (M1-M8)
+% =====================================================================
+\ncdpartbanner{III}{Eksamensopgaver efter opgavetype og overgang}{Modul 3 分题型专项突破与收官衔接（M1--M8）}{本编补齐 DU3 Modul 3 分题型专项题库（与四套全真模考卷零主题重复），每类题型采用统一线性体例方便无剧透刷题与题库提取；末章 M8 提供达标自检清单，帮助你按实际熟练度平滑切换至《Modul 3 系统复习手册》与《全真模考四套卷》。}
+
+\input{drills/M1_Opgave1.tex}
+\input{drills/M2_Opgave2.tex}
+\input{drills/M3_Opgave3.tex}
+\input{drills/M4_Opgave4.tex}
+\input{drills/M5_Skrivning1.tex}
+\input{drills/M6_Skrivning2.tex}
+\input{drills/M7_Mundtlig2.tex}
+\input{drills/M8_Summary.tex}
+
+\end{document}

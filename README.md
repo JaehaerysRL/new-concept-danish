@@ -22,7 +22,7 @@
 | **NCD 2 · 进阶篇**<br>*Fra Sætning til Tekst* | DU3 Modul 2<br>(A2) | 全 4 单元 24 课：从句语序、完成时 vs 过去时、核心连词、70+ 词邮件写作与阅读题型训练 | 181 页 | [下载 `NCD2_Fra_Saetning_til_Tekst.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD2_Fra_Saetning_til_Tekst.pdf) | [`dist/` 版](./dist/NCD2_Fra_Saetning_til_Tekst.pdf) |
 | **DU3 Modul 2 专项训练与全真模考**<br>*Færdighedstræning & 4 Modultests* | SIRI / Modultest<br>2024–2025 (A2) | **Del I 分题型做法精讲与专项**（每题型先给做法技巧全攻略，再练阅读 `Opgave 1–4` 各 8 套 + 写作 `Skrivning` 8 套）+ **Del II `Modultest 1–4`** 完整试卷、评分卡、逐题精析与 A2/A2+ 双档范文 | 162 页 | [下载 `NCD2_DU3_Modul2_Modultest_1_4.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD2_DU3_Modul2_Modultest_1_4.pdf) | [`dist/` 版](./dist/NCD2_DU3_Modul2_Modultest_1_4.pdf) |
 | **NCD 3 · 社会篇**<br>*Hverdag og Samfund* | DU3 Modul 3<br>(B1) | 全 4 单元 20 课：`-s`/`blive` 被动、介词 + 形式宾语 `det` + 从句、无 `hvis` 条件倒装、投诉/推荐信与长语篇 | 152 页 | [下载 `NCD3_Hverdag_og_Samfund.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD3_Hverdag_og_Samfund.pdf) | [`dist/` 版](./dist/NCD3_Hverdag_og_Samfund.pdf) |
-| **NCD 3 · 伴学专项练习册**<br>*Øvebog til Modul 3* | DU3 Modul 3<br>(B1) | **全三编完稿**：Part I 语法技能树（G01–G12，覆盖《Så kan du lære det》22 个语法点与 NCD 3 六大支柱）+ Part II 分主题独立伴学（T01–T10，顺序解耦适配循环班）+ Part III 分题型专项（阅读/写作/口语共 44 题组）与收官过渡指南（M1–M8） | 173 页 | [下载 `NCD3_Modul3_Ovebog.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD3_Modul3_Ovebog.pdf) | [`dist/` 版](./dist/NCD3_Modul3_Ovebog.pdf) |
+| **NCD 3 · 伴学专项练习册**<br>*Øvebog til Modul 3* | DU3 Modul 3<br>(B1) | **全三编完稿**：Part I 语法技能树（G01–G12，覆盖《Så kan du lære det》22 个语法点与 NCD 3 六大支柱）+ Part II 分主题独立伴学（T01–T10，顺序解耦适配循环班）+ Part III 分题型专项（阅读/写作/口语共 44 题组）与收官过渡指南（M1–M8）；每课含规则/表达详解，每个题型先给解题示范 | 202 页 | [下载 `NCD3_Modul3_Ovebog.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD3_Modul3_Ovebog.pdf) | [`dist/` 版](./dist/NCD3_Modul3_Ovebog.pdf) |
 | **DU3 Modul 3 全真模考四套卷**<br>*4 Komplette Modultests til Modul 3* | SIRI / Modultest<br>2025–2026 (B1) | `Modultest 1–4` 完整试卷（50 min/24 分制阅读五题型 + 投诉/推荐与 90+ 词邮件 + Mindmap/四图互动）+ 双档 B1/B1+ 范文 | 94 页 | [下载 `NCD3_DU3_Modul3_Modultest_1_4.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD3_DU3_Modul3_Modultest_1_4.pdf) | [`dist/` 版](./dist/NCD3_DU3_Modul3_Modultest_1_4.pdf) |
 | **NCD 4 · 思辨篇**<br>*Holdning og Debat* | DU3 Modul 4<br>(B1+ → B2-) | 全 4 单元 20 课：情态小品词、口语转书面、让步反驳、因果条件长句与 `Debatindlæg` 观点辩论写作 | 172 页 | [下载 `NCD4_Holdning_og_Debat.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD4_Holdning_og_Debat.pdf) | [`dist/` 版](./dist/NCD4_Holdning_og_Debat.pdf) |
 | **DU3 Modul 4 全真模考四套卷**<br>*4 Komplette Modultests til Modul 4* | SIRI / Modultest<br>2026 (B1+ → B2-) | `Modultest 1–4` 完整试卷（50 min/29 分制阅读四部分 8+5+10+6 + 125+ 词回信 & 100+ 词 `Blogindlæg` + `Emneopgave` & `Individuel → Paropgave`）+ B1+/B2- 双档范文 | 109 页 | [下载 `NCD4_DU3_Modul4_Modultest_1_4.pdf`](https://github.com/JaehaerysRL/new-concept-danish/releases/latest/download/NCD4_DU3_Modul4_Modultest_1_4.pdf) | [`dist/` 版](./dist/NCD4_DU3_Modul4_Modultest_1_4.pdf) |
@@ -170,21 +170,27 @@ cd new-concept-danish
 
 ---
 
-## 🧩 交互练习（NCD 1–5 全五册 104 课）
+## 🧩 交互练习（NCD 1–5 全五册 104 课 + M3 练习册 30 章）
 
 - **在线版**：<https://jaehaerysrl.github.io/new-concept-danish/practice/>（手机、平板可直接打开）
 - **离线版**：克隆仓库后直接双击 [`dist/practice/index.html`](./dist/practice/index.html)，无需联网（录音在同目录的 `audio/` 里）；Release 中的单文件 `NCD_Practice.html` 不带录音，朗读会退回浏览器自带的语音
 
-每课开头是**课文点读**：NCD 1 对话/独白、NCD 2–5 的 Tekst A/B 及生词表全部配有预录制的 Gemini TTS 录音（旁白 Charon，男声 Iapetus，女声 Leda/Kore），可以点句播放、全部连播、0.75×/1×/1.25× 变速、开关中文翻译，以及“跟读停顿”（每句后留出与原句等长的跟读时间）。考试格式课文里只剩空格的句子照常显示，但不朗读。
+页面左侧是**书架**（手机上点顶部的课名打开）：点一本书只列出这本书的课程和各课进度，也可以按课名、语法点或生词搜索全部课程。
 
-之后是生词闪卡、语序拼句，以及与 PDF 同步的练习 A/B/C（句中填空、改写、纠错、中译丹），带自动判分、错词高亮、书中解析和丹麦语朗读；开放式改写题可以自评“我的答案也对”。学习进度只保存在本机浏览器里。
+NCD 1–5 每课开头是**课文点读**：NCD 1 对话/独白、NCD 2–5 的 Tekst A/B 及生词表全部配有预录制的 Gemini TTS 录音（旁白 Charon，男声 Iapetus，女声 Leda/Kore），可以点句播放、全部连播、0.75×/1×/1.25× 变速、开关中文翻译，以及“跟读停顿”（每句后留出与原句等长的跟读时间）。考试格式课文里只剩空格的句子照常显示，但不朗读。
+
+之后是生词闪卡、语序拼句，以及与 PDF 同步的练习 A/B/C（句中填空、改写、纠错、中译丹），带自动判分、错词高亮、书中解析和丹麦语朗读；开放式改写题可以自评“我的答案也对”。每组练习做完有小结，可以只重做没做对的题。学习进度只保存在本机浏览器里。
+
+**M3 练习册**没有录音，也不提供朗读按钮。G01–G12 和 T01–T10 以讲解开头，接着是闪卡、拼句和练习 A–D（主题课另有开放练习 E）；M1–M8 按考试题型做成专门的界面：词库选词、对话补全、段落补句、三人信息匹配、写作（计词数、存草稿、对照范文）、口语问答和考前自检清单。
 
 题库每课一个 YAML 文件，由脚本从 `.tex` 课文中抽取：
 
 ```text
 interactive/
 ├── data/ncd1/L01.yaml … data/ncd5/L16.yaml   # 题库：flashcards / order / drill（cloze、write）
+├── data/ncd3_workbook/  # M3 练习册：L01–L22 = G01–T10，L23–L30 = M1–M8
 ├── extract.py           # 从 ncd*/lessons/*.tex 生成题库（生词表 + 练习 A/B/C 及答案）
+├── extract_workbook.py  # M3 练习册专用：讲解、练习 E 与 M1–M8 各题型（由 extract.py 调用）
 ├── template.html        # 单文件网页模板（内联 CSS/JS）
 └── build.py             # 校验题库并生成 dist/practice/index.html
 ```
@@ -200,7 +206,7 @@ python interactive/build.py             # 生成练习页
 > 首行带 `# hand-made` 标记的题库（如 `data/ncd2/L05.yaml`）是人工精编版，`extract.py --force` 不会覆盖。手工修改过某课题库后，加上这一行即可保护你的改动。
 
 > [!TIP]
-> 朗读功能使用系统自带的语音引擎。Windows 用户如果听到的不是丹麦语口音，可以在「设置 → 时间和语言 → 语音」里添加 **Dansk** 语音包。
+> NCD 1–5 中没有录音的句子会用系统自带的语音引擎朗读。Windows 用户如果听到的不是丹麦语口音，可以在「设置 → 时间和语言 → 语音」里添加 **Dansk** 语音包。
 
 ---
 

@@ -35,7 +35,17 @@ REQUIRED = {
     "translate": ("items", ("zh", "accept")),
     "drill": ("items", ("prompt", "kind")),
     "text": ("paras", ("segs",)),
+    # ncd3_workbook: explanations and exam-style sections (see extract_workbook.py)
+    "notes": ("blocks", ("t",)),
+    "bank": ("items", ("answer",)),
+    "chat": ("items", ("answer",)),
+    "choice": ("items", ("prompt", "options", "answer")),
+    "match": ("items", ("prompt", "answer")),
+    "free": ("items", ()),
+    "checklist": ("items", ("name", "goal")),
 }
+NOTE_FIELDS = {"box": ("x",), "h": ("x",), "p": ("x",), "ul": ("items",), "ol": ("items",),
+               "table": ("head", "rows"), "eks": ("da", "zh"), "fejl": ("wrong", "right", "zh")}
 TEXT_TAB = {"dialog": "课文", "prose": "课文", "qa": "课文", "words": "生词表"}
 
 
@@ -89,6 +99,42 @@ def validate_drill_item(item: dict, where: str) -> list[str]:
     return [f"{where}: unknown kind '{kind}'"]
 
 
+def validate_exam_section(section: dict, where: str) -> list[str]:
+    """Cross-checks inside one section: gaps match answers, every answer can actually be chosen."""
+    stype, items, errors = section["type"], section.get("items") or [], []
+    answers = [item.get("answer") for item in items]
+    if stype == "notes":
+        for k, b in enumerate(section["blocks"]):
+            fields = NOTE_FIELDS.get(b.get("t"))
+            if fields is None or any(not b.get(f) for f in fields):
+                errors.append(f"{where} block {k + 1}: bad '{b.get('t')}' block")
+    elif stype == "bank":
+        gaps = sum(p.count(BLANK) for p in section.get("text") or [])
+        if gaps != len(items):
+            errors.append(f"{where}: {gaps} gaps vs {len(items)} answers")
+        errors += [f"{where}: answer '{a}' not in word bank" for a in answers if a not in section.get("words", [])]
+    elif stype == "chat":
+        gaps = [t["gap"] for t in section.get("turns") or [] if "gap" in t]
+        if gaps != list(range(len(items))):
+            errors.append(f"{where}: gaps {gaps} vs {len(items)} answers")
+        keys = [o["k"] for o in section.get("options") or []]
+        errors += [f"{where}: answer '{a}' not among options" for a in answers if a not in keys]
+    elif stype == "choice":
+        for k, item in enumerate(items):
+            if item["prompt"].count(BLANK) != 1:
+                errors.append(f"{where} item {k + 1}: needs exactly one gap")
+            if item["answer"] not in [o["k"] for o in item["options"]]:
+                errors.append(f"{where} item {k + 1}: answer not among options")
+    elif stype == "match":
+        keys = [p["k"] for p in section.get("people") or []]
+        errors += [f"{where}: answer '{a}' is nobody" for a in answers if a not in keys]
+    elif stype == "free":
+        errors += [f"{where} item {k + 1}: needs a prompt or task, and a model or comments"
+                   for k, item in enumerate(items)
+                   if not (item.get("prompt") or item.get("task")) or not (item.get("model") or item.get("explain"))]
+    return errors
+
+
 def validate(lesson: dict, path: Path) -> list[str]:
     errors: list[str] = []
     for key in ("book", "lesson", "title_da", "sections"):
@@ -120,6 +166,7 @@ def validate(lesson: dict, path: Path) -> list[str]:
                 errors.append(f"{where} ({sid}) item {i_idx + 1}: 'accept' must be a list")
             if stype == "drill" and item.get("prompt"):
                 errors += validate_drill_item(item, f"{where} ({sid}) item {i_idx + 1}")
+        errors += validate_exam_section(section, f"{where} ({sid})")
     return errors
 
 

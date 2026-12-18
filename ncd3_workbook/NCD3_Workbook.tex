@@ -17,6 +17,12 @@
   \subsection*{#1}%
 }
 
+% Rule-explanation helpers (also parsed by interactive/extract_workbook.py)
+% \regel{heading}  \eks{Danish}{Chinese / note}  \fejl{wrong}{right}{why}
+\newcommand{\regel}[1]{\par\Needspace{4\baselineskip}\vspace{0.55em}{\bfseries\color{NCDTeal}#1}\par\nopagebreak}
+\newcommand{\eks}[2]{{\leftskip=1.2em\relax\textit{\color{NCDNavy}#1}\quad{\small\color{NCDGray}#2}\par}}
+\newcommand{\fejl}[3]{{\leftskip=1.2em\relax{\color{NCDRed}\ding{55}}\ \textit{\color{NCDGray}#1}\quad{\color{NCDTeal}\ding{51}}\ \textit{\bfseries\color{NCDTeal}#2}\quad{\small\color{NCDGray}#3}\par}}
+
 \makeatletter
 \newcommand{\ncdpartbanner}[4]{%
   \clearpage
@@ -160,8 +166,8 @@ Part III & Modul 3 分题型专项与收官总结\newline （M1--M8） & 补齐�
 \begin{grammatikbox}{固定练习槽位说明（全书严格统一体例）}
 \small
 \begin{itemize}
-  \item \textbf{Part I \& II 单元统一槽位}：词块与辨析表（\textit{Gloser}）$\rightarrow$ 练习 A（10 题语境填空）$\rightarrow$ 练习 B（6 题句型变换/升级）$\rightarrow$ 练习 C（6 题中译丹）$\rightarrow$ 练习 D（6 题病句纠错）$\rightarrow$ 练习 E（Part II 专有，3 题主题微产出）。
-  \item \textbf{Part III 专项统一线性体例}：每套题以固定横幅 \texttt{Opg1/Opg2/Opg3/Opg4/Skriv1/Skriv2/Mundt2} 分区，材料与题干线性排布，答案与逐题解析统一集中于各章末尾，方便无剧透自测与结构化提取。
+  \item \textbf{Part I \& II 单元统一槽位}：速查卡 $\rightarrow$ 详解（规则或表达，附例句与正误对照）$\rightarrow$ 词块与辨析表（\textit{Gloser}）$\rightarrow$ 练习 A（10 题语境填空）$\rightarrow$ 练习 B（6 题句型变换/升级）$\rightarrow$ 练习 C（6 题中译丹）$\rightarrow$ 练习 D（6 题病句纠错）$\rightarrow$ 练习 E（Part II 专有，3 题主题微产出）。
+  \item \textbf{Part III 专项统一线性体例}：先读章首的解题示范，再做套题；每套题以固定横幅 \texttt{Opg1/Opg2/Opg3/Opg4/Skriv1/Skriv2/Mundt2} 分区，材料与题干线性排布，答案与逐题解析统一集中于各章末尾，方便无剧透自测与结构化提取。
 \end{itemize}
 \end{grammatikbox}
 
@@ -169,7 +175,7 @@ Part III & Modul 3 分题型专项与收官总结\newline （M1--M8） & 补齐�
 
 {\small
 \renewcommand{\arraystretch}{1.22}
-\begin{longtable}{@{} >{\centering\bfseries\color{NCDNavy}\arraybackslash}p{1.05cm} >{\raggedright\arraybackslash}p{3.95cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.5cm} @{}}
+\begin{longtable}{@{} >{\leavevmode\centering\bfseries\color{NCDNavy}\arraybackslash}p{1.05cm} >{\raggedright\arraybackslash}p{3.95cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.5cm} @{}}
 \toprule
 \textbf{编号} & \textbf{单元名称} & \textbf{对标教材 \textit{Grammatikken}} & \textbf{对标 NCD 3 与 Modul 3 考点} \\
 \midrule
@@ -199,7 +205,7 @@ G12 & 语域、转述与综合纠错 & 全语法综合复核 & 正式称呼 \tex
 
 {\small
 \renewcommand{\arraystretch}{1.22}
-\begin{longtable}{@{} >{\centering\bfseries\color{NCDNavy}\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{5.2cm} @{}}
+\begin{longtable}{@{} >{\leavevmode\centering\bfseries\color{NCDNavy}\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{5.2cm} @{}}
 \toprule
 \textbf{编号} & \textbf{主题（对标教材章序）} & \textbf{联动 Part I} & \textbf{考试关联} & \textbf{核心场景与避坑提示} \\
 \midrule
@@ -227,7 +233,7 @@ T10 & 儿童、青少年与数字社交（Kap. 10） & G07, G09, G11 & \textbf{\
 
 {\small
 \renewcommand{\arraystretch}{1.22}
-\begin{longtable}{@{} >{\centering\bfseries\color{NCDNavy}\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{6.9cm} @{}}
+\begin{longtable}{@{} >{\leavevmode\centering\bfseries\color{NCDNavy}\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{6.9cm} @{}}
 \toprule
 \textbf{编号} & \textbf{专项模块} & \textbf{题量规格} & \textbf{训练焦点与主题覆盖} \\
 \midrule

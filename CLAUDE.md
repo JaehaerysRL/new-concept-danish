@@ -10,11 +10,11 @@ LaTeX 源码编译成 PDF，并从同一份课文抽取题库，生成可离线�
 | `common/ncd-style.sty` | 全套教材共用的样式宏包（配色、`\ncdlesson`、`\da`/`\dabold`、`\ipa`、各类 tcolorbox、`glosertable`） |
 | `syllabus/` | 总目录与螺旋式语法大纲 |
 | `ncd1/`, `ncd2/`, `ncd3/`, `ncd4/`, `ncd5/` | `NCDx_Book.tex` 主入口 + `lessons/L01.tex …`（NCD 1/2 各 24 课，NCD 3/4 各 20 课，NCD 5 共 16 课，总计 104 课，由主入口 `\input`） |
-| `ncd3_workbook/` | `NCD3_Workbook.tex` 主入口 + `lessons/L01.tex … L22.tex` + `drills/M1–M8`（DU3 Modul 3 伴学专项练习册全本：Part I 语法技能树 G01–G12 + Part II 分主题伴学 T01–T10 + Part III 分题型专项与收官衔接 M1–M8；`lessons/` 严格遵循 `interactive/extract.py` 的 A/B/C/D/(E) 契约，`drills/` 采用统一线性结构便于后续抽取交互题库） |
+| `ncd3_workbook/` | `NCD3_Workbook.tex` 主入口 + `lessons/L01.tex … L22.tex` + `drills/M1–M8`（DU3 Modul 3 伴学专项练习册全本：Part I 语法技能树 G01–G12 + Part II 分主题伴学 T01–T10 + Part III 分题型专项与收官衔接 M1–M8；`lessons/` 严格遵循 `interactive/extract.py` 的 A/B/C/D/(E) 契约，`drills/` 采用统一线性结构，由 `interactive/extract_workbook.py` 抽取） |
 | `modul2_tests/`, `modul3_tests/`, `modul4_tests/` | DU3 Modul 2 / Modul 3 / Modul 4 模考四套卷（`tests/Test01–04.tex`；其中 `modul2_tests/drills/` 另含阅读 Opgave 1–4 各 8 套 + 写作 8 套分题型专项训练） |
 | `review/` | **私有子模块**（`new-concept-danish-private`）：DU3 系统复习手册，`modul2/`、`modul3/` 各一册，共用 `shared/ncd-review.sty`，须在各册目录下编译。口语章节含作者个人信息，所以不进 `publish.ps1`、CI、`dist/` 和 README。CI 不拉取子模块；没有该仓库权限时，这个目录是空的，属正常情况 |
 | `dist/` | **已提交**的成品：10 本 PDF + `practice/index.html`（交互练习单文件） |
-| `interactive/` | 交互练习：`extract.py`（tex → YAML 题库）、`data/<book>/LNN.yaml`、`template.html`、`build.py`（YAML → `dist/practice/index.html`） |
+| `interactive/` | 交互练习：`extract.py`（tex → YAML 题库）、`extract_workbook.py`（M3 练习册的讲解与 M1–M8 题型，由 `extract.py` 调用）、`data/<book>/LNN.yaml`、`template.html`、`build.py`（YAML → `dist/practice/index.html`） |
 | `audio/` | 课文与生词音频：`script.py`（tex → 朗读稿 `scripts/<book>/LNN.yaml`）、`cast.yaml`（角色 → 声音）、`tts.py`（Vertex AI Gemini TTS → `dist/practice/audio/*.m4a` + `manifest.json`）、`voices.py`（声音试听）、`common.py` |
 | `publish.ps1` | 增量多轮 XeLaTeX 编译到 `dist/`（默认仅重编有源码改动的分册，支持 `-Only <dir>` 与 `-Force`；`-SyncDrive` 仅作者本人使用，不要在 CI 或替用户运行） |
 | `.github/workflows/build-and-release.yml` | 增量 CI：按变动路径仅编译修改分册、仅上传变动 Release 附件、按需部署 GitHub Pages |
@@ -42,13 +42,23 @@ python interactive/build.py              # 校验题库并生成 dist/practice/i
 - 答案里的丹麦语用 `\textit{}`、`\da{}` 或 `\dabold{}` 标出，中文解析放在全角括号 `（…）` 里；备选答案用 ` / ` 或“或”连接；表示“不填”的写 `$\times$`。
 - 答案标题里含“参考”的题组会被视为开放式改写（网页允许学生自评）。
 
+M3 练习册（`ncd3_workbook/`）另有约定：
+
+- L 课小节固定为：一、速查卡 / 二、`Regler i dybden（规则详解）`（L01–12）或 `Sprog i brug（表达详解）`（L13–22）/ 三、Gloser / 四、Mønsterøvelser / 五、答案。一、二两节会抽成网页的“讲解”。
+- 详解用主入口里定义的宏：`\regel{小标题}`、`\eks{丹麦语}{中文}`、`\fejl{错}{对}{原因}`。
+- M1–M7 在第一个 `\ncddrillset` 之前有 `\ncdsubsec{Sådan gør du（解题示范）}`。
+- M1–M8 的题库写成 `data/ncd3_workbook/L23–L30.yaml`，用 `code`（G01/T01/M1）显示课号、`group` 分组。
+- 练习册没有朗读稿和录音（`audio/script.py` 只处理 ncd1–5），网页不显示朗读按钮（`speakBtn` 只在有 `clips` 的课显示）：浏览器语音质量不合格，不要加回来。
+
 改完课文后运行 `extract.py --check`，确认报告为 `review items: 0`，再运行 `--force` 和 `build.py`。
 
 ## 交互练习
 
 - 题库 YAML 是生成物，但可以手工修改；手工修改过的文件要在**第一行**加 `# hand-made`，否则下次 `--force` 会覆盖。目前 `data/ncd2/L05.yaml` 是人工精编版。
-- 分节类型：`flashcards`、`order`、`drill`（条目分 `cloze`/`write`），以及 L05 专用的 `transform`、`correct`、`translate`。新增类型时要同时修改 `build.py` 的 `REQUIRED`/校验逻辑和 `template.html` 的渲染。
-- 填空题中，空格用 `{{_}}` 表示，斜体丹麦语用 `⟦…⟧` 标出；`blanks` 的数量必须等于 `{{_}}` 的数量（`build.py` 会校验）。
+- 分节类型：`flashcards`、`order`、`drill`（条目分 `cloze`/`write`），L05 专用的 `transform`、`correct`、`translate`，以及练习册的 `notes`（讲解）、`bank`（M1）、`chat`（M2）、`choice`（M3）、`match`（M4）、`free`（写作/口语/练习 E，自评）、`checklist`（M8）。新增类型时要同时修改 `build.py` 的 `REQUIRED`/校验逻辑和 `template.html` 的渲染。
+- 填空题中，空格用 `{{_}}` 表示，斜体丹麦语用 `⟦…⟧` 标出，粗体用 `⟪…⟫`，重点词形用 `⟬…⟭`（可嵌套）；空格后紧跟的 `(⟦a / b⟧)` 在网页上会变成可点的选项；`blanks` 的数量必须等于 `{{_}}` 的数量（`build.py` 会校验）。
+- 左侧书架由 `BOOK_NAMES`（书名，格式“短名 · 丹麦语书名”）和 `BOOK_META`（封面色、书脊高度、级别）决定。进度键是 `lesson.key`（如 `ncd2-L05`），改动会丢失读者的进度。
+- 私有 `review/` 会用 `render_html(lessons, replace)` 和模板里的几处字面串（`<title>`、`document.title = …`、`const BOOK_NAMES = { `、`const STORE_KEY = …`）生成只有一课的页面，改模板时这些要原样保留。
 - `template.html` 是单文件，CSS 和 JS 全部内联，不依赖外部资源；必须保证离线可用，并支持深色模式和手机宽度。
 - 修改模板或题库后的验证方法：在页面里把每道题的标准答案代入 `grade` / `blankOk`，确认全部判为正确；再把每课每题各渲染一遍，确认没有报错，页面上也没有出现 `null`。
 
@@ -81,7 +91,7 @@ python interactive/build.py               # 把朗读稿和录音写进练习页
 - 一直直接在 `main` 上提交并推送；推送到 `main` 后，CI 会覆盖更新当前最新 Release 的附件，并重新部署 Pages。
 - 发布新版本：`git tag -a vX.Y.Z -m "…" && git push origin vX.Y.Z`，CI 会新建该版本的 Release（附 9 本 PDF 和 `NCD_Practice.html`）。已有版本：v1.2.0、v1.3.0、v1.4.0、v1.5.0、v1.6.0、v1.7.0。
 - Pages 地址：<https://jaehaerysrl.github.io/new-concept-danish/practice/>（Source = GitHub Actions，由 `deploy-practice` job 部署）。`github-pages` 环境只允许 main 部署，所以这个 job 只在 main 上运行，tag 运行时会跳过（属正常情况）。
-- 新增一本书（如 NCD 3 / NCD 4）时需要同时修改：`publish.ps1` 的 `$Jobs`、workflow 里复制 Release 资产的步骤和 release notes、`extract.py` 的 `BOOKS`、`template.html` 的 `BOOK_NAMES`、README 的下载表格。
+- 新增一本书（如 NCD 3 / NCD 4）时需要同时修改：`publish.ps1` 的 `$Jobs`、workflow 里复制 Release 资产的步骤和 release notes、`extract.py` 的 `BOOKS`、`template.html` 的 `BOOK_NAMES` 和 `BOOK_META`、README 的下载表格。
 
 ## 写作风格
 

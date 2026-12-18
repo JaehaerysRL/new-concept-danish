@@ -161,7 +161,7 @@ sections:
     kind: write
     accept:
     - Kritikere peger på, at man ikke bør give SU til studerende, mens nogle derimod mener, at støtten er nødvendig.
-    explain: 修正两点：172 从句内 ⟦ikke⟧ 放在情态动词 ⟦bør⟧ 前；173 ⟦hvorimod⟧ 与 ⟦derimod⟧ 语义重复且从句不倒装，改为 ⟦mens... derimod mener⟧
+    explain: 修正两点：① 从句内 ⟦ikke⟧ 放在情态动词 ⟦bør⟧ 前；② ⟦hvorimod⟧ 与 ⟦derimod⟧ 语义重复且从句不倒装，改为 ⟦mens... derimod mener⟧
   open: true
 - id: C
   type: drill

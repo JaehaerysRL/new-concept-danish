@@ -168,7 +168,7 @@ sections:
     kind: write
     accept:
     - Til trods for, at gaden er meget travl, stoler forældrene på omgivelserne, mens man i andre lande derimod holder barnet tæt.
-    explain: 修正两点：172 加从句连词须用 ⟦Til trods for, at⟧ 而非 ⟦På trods af⟧；173 ⟦mens⟧ 从句不倒装，语序须改为 ⟦mens man... derimod holder⟧
+    explain: 修正两点：① 加从句连词须用 ⟦Til trods for, at⟧ 而非 ⟦På trods af⟧；② ⟦mens⟧ 从句不倒装，语序须改为 ⟦mens man... derimod holder⟧
 - id: C
   type: drill
   title: 练习 C：中译丹（综合运用高级让步与对比结构）
